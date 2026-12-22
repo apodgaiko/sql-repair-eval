@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$(dirname "$0")/src" exec python3 -m sql_repair_eval.analysis "$@"

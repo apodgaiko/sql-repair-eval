@@ -1,0 +1,146 @@
+# SQL repair selection study · M0 protocol, 22 December 2026
+
+Does filtering public-green repairs with three independently proposed examples
+increase the probability of shipping a correct query, counting abstention as zero?
+The unit is a held-out task. Inference concerns this constructed task frame and
+one frozen candidate pool per task. It does not estimate repeated sampling of
+model outputs, extrapolate to production traffic or compare model quality.
+
+## Frame and order
+
+Use the following strata, in order.
+
+1. latest_valid_checkpoint
+2. out_of_order_retries
+3. as_of_assignment_joins
+4. overlapping_maintenance
+5. integer_allocation_reversals
+6. reviewer_quorum_revisions
+
+Use ascending zero-padded IDs dev_01..dev_12, then only if needed
+dev_r01..dev_r12, then test_01..test_48. Assign slot n to stratum
+1 + ((n − 1) mod 6) within each block. No dev or smoke data enter test estimates.
+Freeze task contracts, issue and broken report, legal bounds and validators,
+ordering, public cases, 24 private cases per task, gold SQL, independently
+implemented Python references, prompts, code, exact N and dev ledger by canonical
+SHA-256 manifest before any test generation. Archive the manifest digest separately.
+No candidate-dependent exclusions or replacements.
+
+## Generation and grading
+
+Use OpenAI default tier, default sampling, no temperature or seed override,
+three independent gpt-6-luna slots then one gpt-6.1-terra. No generated-output
+retries. Every request must fit serialized UTF-8 bytes + 1,024 within its
+input bound. Stop on unresolved dispatch, missing usage, price or model drift,
+or bound failure. Reconcile offline before proceeding. Do not resample missing calls.
+
+Per task, first freeze one fresh Luna PR response (8,192 in, 1,536 out).
+Only contract, DDL and legal bounds are available. Require three schema-valid,
+legal miniature databases and expected rows. Reject the whole set on malformed
+or illegal data and retain reasons. Never consult gold during acceptance. Audit
+expectations against the independent Python reference only after scores freeze.
+Report disagreements without deleting probes or changing scores.
+
+The neutral agent instruction is
+
+> Repair report.sql to match the contract. Return one SQLite query. You may run the public checks before submitting.
+
+Supply the issue with report.sql, contract, bounds, DDL and public examples.
+Accept RUN or SUBMIT on its own first line followed by SELECT or WITH.
+Bare SQL and a single outer SQL, SQLite or unlabelled Markdown fence default
+to submission. Record normalization, preserve explicit actions. SQLite enforces
+one statement, allowing a terminal semicolon. RUN returns up to 1,024 ASCII
+bytes of public differences on pristine databases. The third RUN becomes the
+final snapshot. Format and truncation terminate without a passing query.
+Record cap on a successful final RUN, otherwise record the query failure.
+Inputs 8,192 / 10,240 / 12,288 per turn, outputs 1,536 including reasoning.
+
+Compare typed rows by column position and exact multiplicity, with sequence
+only for contracts requiring order. V requires all public cases. Y requires
+V and all 24 private cases. P requires V and every usable PR case, reverting
+to V for unusable PR. J requires V and PASS from one fresh Luna pointwise
+call per final snapshot (8,192 in, 768 out). Show only issue, contract, DDL,
+final query and public results. Invalid J defers to V and reduces verdict
+coverage. Neither grader sees candidate provenance, other candidates or private
+results. No feedback from PR, J or Y reaches repair. No secondary model is
+required or pooled.
+
+## Estimand and decision
+
+For G in {V, P, J} draw uniformly among passing slots, preserving duplicate
+weight. With no pass abstain and assign zero. Otherwise U_i(G) = Σ GY / Σ G.
+The **only primary** is ΔU = mean_i D_i over all K tasks, D_i = U_i(P) − U_i(V).
+Report an improvement only if ΔU ≥ +10 percentage points, the lower 95% bound
+is strictly positive, all six leave-one-stratum-out means are strictly positive
+and zero validity faults remain unresolved. Otherwise report the observed
+estimate and failed conditions. No model, subgroup or judge comparison can
+replace this decision.
+
+Resample whole paired tasks independently within each stratum, preserving
+its size, 20,000 draws with Python Random seed 20261222, sorted strata and
+IDs, linearly interpolated 2.5th and 97.5th percentiles. Report conditional
+MDE = 2.8 × sample SD(D) / sqrt(K), wins/losses/ties by sign, K_mix (both Y
+values), K_choice (a valid and a false green among V passes), K_change
+(P changes the V slot set, including abstention). Coverage is the fraction
+of tasks with a pass. Wrong-ship equals coverage minus mean utility.
+Abstention equals one minus coverage. Sensitivities fall back to V when
+a gate abstains, draw uniformly from all slots, take any-Y upper bound,
+or keep the first occurrence of each exact normalized SQL string per task.
+Report candidate-pooled counts and denominators for Pr(G|¬Y), Pr(¬Y|G),
+Pr(G|V,¬Y), Pr(¬G|Y). Empty conditional cells are null. Report PR usability
+by task and J validity by snapshot separately from selection coverage.
+
+## Gates and stopping
+
+M0 is strictly offline. No live work before owner authorization and review.
+M1 requires all of the following on a complete 12-task dev wave.
+
+- Zero leaks or unresolved infrastructure faults.
+- At most 2/48 format failures and at least 24/48 public passes.
+- Semantic failures in 20–60% inclusive of 48 slots, counting executable
+  queries with incorrect public or private results.
+- At least 6/12 mixed Y pools and at least 4/12 containing both a valid
+  candidate and a false green.
+- At least 11/12 usable PR sets and 47/48 valid J verdicts.
+
+On failure allow one documented recalibration on dev only, then repeat
+on fresh dev_r slots. Never average waves. Stop on unresolved safety or
+validity faults. If natural variation still fails the gate, abandon the primary
+and label K1 separately as a constructed-pair diagnostic. At most 48 fixed
+valid/false-green pairs, one PR and two J calls per pair, no generation,
+48 × ($0.0015872 + 2 × $0.0012032) = $0.1916928 maximum.
+K1 replaces the main run and cannot support the primary claim.
+
+The following operational gates and N trigger are M0 proposals for review
+before lock. No selection by dev effect size or interim test results.
+
+- M2 entry requires M1 pass, reviewed isolation, blind prompt lint and
+  format parity, no unresolved fixture or reference disagreements, and
+  agreement of gold and independent reference on all public/private cases.
+  In descending order 48 → 42 → 36 choose the first complete balanced
+  prefix with every slot validated and affordable at worst case under
+  remaining cap after dev and smoke. Below 36 stop. Freeze before first
+  held-out PR. No sample-size changes after lock.
+- M3 entry requires matching manifest, all locked pools complete, reconciled
+  ledger, zero leaks and unresolved infrastructure issues. Freeze scores,
+  audit probe expectations and validity, reproduce offline and report every
+  outcome including null and adverse results. Unresolved validity issues
+  block a positive claim. Publication and license remain owner decisions.
+
+## New spend ceiling
+
+USD per million input/output tokens, ignoring cache discounts. Luna $0.10/$0.50,
+Terra $1/$5. Maximum per repair 30,720 input and 4,608 output. Per task
+3 × $0.005376 + $0.053760 + $0.0015872 + 4 × $0.0012032 = $0.076288.
+
+| Block | Worst-case USD |
+|---|---:|
+| 12 dev | 0.915456 |
+| Optional 12 dev | 0.915456 |
+| 48 main | 3.661824 |
+| Smoke allowance | 0.100000 |
+| Total | 5.592736 |
+| Hard cap | 5.600000 |
+
+One durable ledger across all blocks, including smoke. No top-ups. The
+$0.007264 difference grants no additional calls.
