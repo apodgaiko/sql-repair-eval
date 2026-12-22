@@ -37,6 +37,9 @@ check the separate judge and follow-up request bounds before lock.
 
 ## Generation and grading
 
+The 22 December recalibration addendum below supersedes the Wave 1 token
+ceilings, probe acceptance rule and prospective budget for dev_r and main.
+
 Use OpenAI default tier, default sampling, no temperature or seed override,
 three independent gpt-6-luna slots then one gpt-6.1-terra. No generated-output
 retries. Every request must fit serialized UTF-8 bytes + 1,024 within its
@@ -146,7 +149,7 @@ before lock. No selection by dev effect size or interim test results.
   outcome including null and adverse results. Unresolved validity issues
   block a positive claim. Publication and license remain owner decisions.
 
-## New spend ceiling
+## Original Wave 1 spending plan
 
 USD per million input/output tokens, ignoring cache discounts. Luna $0.10/$0.50,
 Terra $1/$5. Maximum per repair 30,720 input and 4,608 output. Per task
@@ -166,3 +169,57 @@ against the study cap before each stage. Include the separate $0.0000890
 smoke spend exactly once. The dev run has a $0.95 guard cap and the fixed
 slot limits above still apply. No top-ups. The
 $0.007264 difference grants no additional calls.
+
+## 22 December 2026 · Wave 1 → M1 recalibration addendum
+
+Wave 1 diagnostics reported truncation on 6/12 PR calls and 1/48 J calls.
+The new PR and J ceilings are pre-freeze technical fixes. Repair turns also
+receive more output space. No held-out tasks were touched. The changes apply
+prospectively to dev_r and main. Do not rerun or rescore Wave 1, combine its
+observations with dev_r, or change the M1 thresholds.
+
+| Stage | Input tokens | Output tokens including reasoning |
+|---|---:|---:|
+| turn1 | 8,192 | 2,048 |
+| turn2 | 10,240 | 2,048 |
+| turn3 | 12,288 | 2,048 |
+| probe | 8,192 | 4,096 |
+| judge | 8,192 | 2,048 |
+
+Request three compact mini-databases with 2–6 rows per table as a prompt
+target. Actual legality follows the DDL and bounds. Require a complete
+three-element JSON array. Reject a truncated or malformed envelope. Validate
+each sibling independently and record rejected positions and reasons. Retain
+every schema-legal case, including incorrect expected answers. No comparison
+with gold, Y or the reference is allowed at acceptance. One or more retained
+cases make the set usable. P requires V and every retained case to pass.
+With none retained, P defers to V. Audit expectations after scoring only.
+Keep scrubbed raw PR text and PR/J finish reasons, reasoning tokens and
+completion tokens in private checkpoints.
+
+At the unchanged uncached rates, each three-turn repair reserves up to
+30,720 input and 6,144 output tokens. The following bounds include reasoning.
+
+| Component | Maximum per unit | Units | Maximum per task |
+|---|---:|---:|---:|
+| Luna repair | $0.0061440 | 3 | $0.0184320 |
+| Terra repair | $0.0614400 | 1 | $0.0614400 |
+| Luna PR | $0.0028672 | 1 | $0.0028672 |
+| Luna J | $0.0018432 | 4 | $0.0073728 |
+| Total | | | $0.0901120 |
+
+| Study block | USD |
+|---|---:|
+| Prior smoke actual | $0.0000890 |
+| Prior Wave 1 dev actual | $0.0503660 |
+| 12 dev_r maximum | $1.0813440 |
+| 48 main maximum | $4.3253760 |
+| Projected total ceiling | $5.4571750 |
+| Hard cap | $5.6000000 |
+| Buffer | $0.1428250 |
+
+The dev_r guard defaults to $1.10. Keep both prior actuals outside its ledger
+and count them once toward the study cap. The buffer grants no extra calls.
+The original K1 fallback amount assumes Wave 1 limits. At raised ceilings
+48 pairs would cost up to $0.3145728 and exceed the original $0.1916928
+allocation. This addendum does not authorize higher K1 spending.

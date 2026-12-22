@@ -52,10 +52,10 @@ class ProviderReview(unittest.TestCase):
             path = Path(directory)/"ledger"
             def send(body):
                 self.assertEqual(json.loads(body)["max_completion_tokens"], 128)
-                self.assertEqual(json.loads(path.read_bytes())["calls"]["a"]["cost"],158720)
+                self.assertEqual(json.loads(path.read_bytes())["calls"]["a"]["cost"],184320)
                 return response(model=p.TERRA)
             guard = p.BudgetGuard(path, send, cap=500000)
-            for invalid in (0, True, 1537):
+            for invalid in (0, True, 2049):
                 with self.assertRaises(ValueError):
                     guard.call("a", p.TERRA, "turn1", [], max_completion_tokens=invalid)
             guard.call("a", p.TERRA, "turn1", [], max_completion_tokens=128)
@@ -84,8 +84,8 @@ class StudyReview(unittest.TestCase):
             execute.reset_mock()
             result = graders.validate(replace(task(),legal=lambda _:True),
                                       response(json.dumps(CASES).replace("[[2]]", "[[true]]", 1)))
-            self.assertEqual(result["reason"], "illegal input")
-            execute.assert_not_called()
+            self.assertEqual(result["rejected_cases"][0], {"index":1, "reason":"bool cell"})
+            self.assertEqual(execute.call_count, 2)
 
     def test_judge_structure(self):
         guard = Mock()

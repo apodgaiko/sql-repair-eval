@@ -80,7 +80,10 @@ class Study(unittest.TestCase):
 
     def test_invalid_judge(self):
         guard = BudgetGuard(self.root/"ledger",lambda _:response("maybe"))
-        self.assertEqual(graders.judge(task(),"x",guard,GOOD,[{"pass":True}]),(True,False))
+        verdict, valid, diagnostics = graders.judge(task(),"x",guard,GOOD,[{"pass":True}])
+        self.assertEqual((verdict,valid),(True,False))
+        self.assertEqual(diagnostics, dict(finish_reason="stop", reasoning_tokens=6,
+                                           completion_tokens=10))
 
     def test_manifest(self):
         groups = {g:[Path(__file__)] for g in manifest.GROUPS}

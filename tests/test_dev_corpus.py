@@ -97,7 +97,7 @@ class DevCorpus(unittest.TestCase):
             self.assertLessEqual(sizes["probe"]+1024,8192)
             self.assertLessEqual(sizes["judge"]+1024,8192)
             payload = providers.request_body(providers.TERRA, [
-                {"role":"user","content":loop.initial_prompt(task)}],1536)
+                {"role":"user","content":loop.initial_prompt(task)}],providers.BOUNDS["turn1"][1])
             self.assertEqual(len(payload),sizes["turn1"])
             for field in (b"case_id",b"clause_ids",b"REQ-",b"draft_id",b"symptom_mechanism"):
                 self.assertNotIn(field,payload)

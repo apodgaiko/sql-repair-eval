@@ -89,10 +89,14 @@ def pool(task, models, guard, directory, hidden):
     for i, final in enumerate(finals):
         identifier = f"{task.name}/{i}"
         sql, public = final["query"] or "", final["public"]
-        j, valid = judge(task, identifier, guard, sql, public)
+        j, valid, diagnostics = judge(task, identifier, guard, sql, public)
+        slot = root / f"{i}.json"
+        turns = json.loads(slot.read_bytes())
+        turns[-1]["judge"] = diagnostics
+        persist(slot, turns)
         v = passed(public)
-        p = v and (not frozen["cases"] or passed(check(task, sql, frozen["cases"])))
-        rows.append(dict(sql=sql, V=v, P=p, J=j, judge_valid=valid, usable=bool(frozen["cases"]),
+        p = v and (not frozen["usable"] or passed(check(task, sql, frozen["cases"])))
+        rows.append(dict(sql=sql, V=v, P=p, J=j, judge_valid=valid, usable=frozen["usable"],
                          public=public, failure=final["failure"]))
     for row in rows:
         row["Y"], row["hidden_error"] = oracle(task, row["sql"], row.pop("public"), hidden)

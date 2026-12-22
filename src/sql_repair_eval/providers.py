@@ -13,8 +13,8 @@ from .keys import scrub
 
 LUNA, TERRA = "gpt-6-luna", "gpt-6.1-terra"
 RATES = {LUNA: [1, 5], TERRA: [10, 50]}
-BOUNDS = {"turn1": (8192, 1536), "turn2": (10240, 1536), "turn3": (12288, 1536),
-          "probe": (8192, 1536), "judge": (8192, 768)}
+BOUNDS = {"turn1": (8192, 2048), "turn2": (10240, 2048), "turn3": (12288, 2048),
+          "probe": (8192, 4096), "judge": (8192, 2048)}
 CAP = 56_000_000
 
 
@@ -165,6 +165,7 @@ class BudgetGuard:
                 result = self.send(body)
                 result["latency_s"] = time.monotonic() - started
                 actual = tokens(result, model, bound, limit)
+                result["text"] = scrub(result["text"])
             except Stop as exc:
                 reason = str(exc)
             except Exception:

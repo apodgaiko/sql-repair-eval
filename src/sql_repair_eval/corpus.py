@@ -60,6 +60,8 @@ RULES = {
 
 
 def legal(name, tables):
+    # Recalibration reuses the validators for the corresponding schema slots.
+    name = name.replace("dev_r", "dev_")
     limit, rules = RULES[name]
     if type(tables) is not dict or tables.keys() != rules.keys():
         return False
@@ -139,9 +141,23 @@ def prompt_sizes(task, gold):
     return sizes
 
 
-def load():
-    data = DATA.read_bytes()
-    if hashlib.sha256(data).hexdigest() != DIGEST:
+def slot_ids(split):
+    if split not in ("dev", "dev_r"):
+        raise ValueError("unknown split")
+    prefix = "dev_" if split == "dev" else "dev_r"
+    return [f"{prefix}{i:02}" for i in range(1, 13)]
+
+
+def load(split="dev"):
+    return load_with_digest(split)[0]
+
+
+def load_with_digest(split):
+    names = slot_ids(split)
+    path = DATA if split == "dev" else DATA.with_name("dev_r.json")
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if split == "dev" and digest != DIGEST:
         raise ValueError("dev corpus digest mismatch")
     records = json.loads(data)
     if len(records) != 12:
@@ -149,7 +165,7 @@ def load():
     corpus = []
     for i, record in enumerate(records):
         name = record["task_id"]
-        if name != f"dev_{i+1:02}" or record["stratum"] != FAMILIES[i % 6]:
+        if name != names[i] or record["stratum"] != FAMILIES[i % 6]:
             raise ValueError("wrong dev slot")
         public = [{"tables": c["tables"], "expected": c["expected"]} for c in record["public_cases"]]
         task = Task(name, record["issue"], tuple(record["clauses"]), record["ddl"],
@@ -168,4 +184,4 @@ def load():
                 if not sandbox.equal(expected, case["expected"], task.ordered):
                     raise ValueError("reference disagrees with fixture")
         corpus.append((task, record))
-    return corpus
+    return corpus, digest

@@ -168,4 +168,4 @@ _REFERENCES = {
 
 
 def compute(task_id: str, tables: dict) -> list[list]:
-    return list(_REFERENCES[task_id](tables))
+    return list(_REFERENCES[task_id.replace("dev_r", "dev_")](tables))

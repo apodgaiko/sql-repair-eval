@@ -8,6 +8,8 @@ import statistics as stats
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .corpus import FAMILIES, slot_ids
+
 GATES = "VPJ"
 
 
@@ -100,9 +102,11 @@ def analyze(tasks):
 
 
 def dev_summary(tasks, info, result, scores):
-    if ({t["id"] for t in tasks} != {f"dev_{i:02}" for i in range(1,13)}
+    names = slot_ids(info.get("split", "dev"))
+    expected = {name: FAMILIES[i % 6] for i, name in enumerate(names)}
+    if ({t["id"]: t["family"] for t in tasks} != expected
             or any(len(t["rows"]) != 4 for t in tasks)):
-        raise ValueError("M1 requires all twelve four-slot pools")
+        raise ValueError("M1 requires all twelve four-slot pools in their assigned strata")
     rows = [r for t in tasks for r in t["rows"]]
     errors = Counter(r["hidden_error"] if r["V"] else r["failure"] for r in rows)
     gates = {}
@@ -140,6 +144,8 @@ def dev_summary(tasks, info, result, scores):
 def checklist(result):
     info = result["run"]
     mode = "offline mock" if info["mode"] == "offline" else "live dev"
+    if info.get("split") == "dev_r":
+        mode = "offline mock dev_r" if info["mode"] == "offline" else "live dev_r"
     title = "PASS" if result["gates_pass"] else "FAIL"
     lines = [f"# M1 {mode} gate checklist · {title}", "",
              "|Gate|Observed|Allowed count|Result|", "|---|---:|---:|---|"]
@@ -161,6 +167,8 @@ def checklist(result):
                   f"{info['calls']} calls. Pilot spend USD {info['spent_usd']:.7f} "
                   f"against USD {info['cap_usd']:.7f}. Prior smoke USD {info['prior_smoke_usd']:.7f} "
                   "is separate from this ledger.", ""])
+    if info.get("split") == "dev_r":
+        lines.extend([f"Prior Wave 1 spend USD {info['prior_dev_usd']:.7f} is also separate.", ""])
     return lines
 
 

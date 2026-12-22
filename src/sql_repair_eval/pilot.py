@@ -14,6 +14,7 @@ from . import analysis, corpus, graders, keys, loop, providers, references
 
 MODELS = (providers.LUNA,)*3 + (providers.TERRA,)
 SEED = 20261222
+CAPS = {"dev": Decimal("0.95"), "dev_r": Decimal("1.10")}
 
 
 def mock_provider(tasks):
@@ -44,9 +45,9 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def run_identity(tasks, cap, offline):
-    return dict(mode="offline" if offline else "live", split="dev", cap=cap,
-                corpus=corpus.DIGEST, seed=SEED, order=[t.name for t, _ in tasks],
+def run_identity(tasks, cap, offline, split, digest):
+    return dict(mode="offline" if offline else "live", split=split, cap=cap,
+                corpus=digest, seed=SEED, order=[t.name for t, _ in tasks],
                 code={f.name: hashlib.sha256(f.read_bytes()).hexdigest()
                       for f in Path(__file__).parent.glob("*.py")})
 
@@ -139,10 +140,13 @@ def execute(args, tasks, cap, identity):
     if cost > cap:
         raise providers.Stop("ledger exceeds cap")
     leaks = scan(root, key)
-    info = dict(mode=identity["mode"], order=identity["order"], corpus=corpus.DIGEST,
+    info = dict(mode=identity["mode"], split=args.split, order=identity["order"],
+                corpus=identity["corpus"],
                 cap_usd=cap/1e7, spent_usd=0 if args.offline else cost/1e7,
                 ledger_usd=cost/1e7, prior_smoke_usd=0.0000890, calls=len(calls),
                 leak_count=leaks, unresolved_infra=0)
+    if args.split == "dev_r":
+        info["prior_dev_usd"] = 0.0503660
     results = root/"results.json"
     providers.persist(results, dict(run=info, tasks=evidence))
     analysis.reproduce(results, root)
@@ -153,23 +157,26 @@ def execute(args, tasks, cap, identity):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["run"])
-    parser.add_argument("--split", choices=["dev"], required=True)
+    parser.add_argument("--split", choices=tuple(CAPS), required=True)
     parser.add_argument("--out", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--offline", action="store_true")
     mode.add_argument("--key-file", type=Path)
-    parser.add_argument("--cap-usd", type=Decimal, default=Decimal("0.95"))
+    parser.add_argument("--cap-usd", type=Decimal, help="defaults to 0.95 for dev, 1.10 for dev_r")
     parser.add_argument("--concurrency", type=int, choices=[1,2], default=1)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args(argv)
-    if not args.cap_usd.is_finite() or not 0 < args.cap_usd <= Decimal("0.95"):
-        parser.error("cap must be positive and at most USD 0.95")
+    maximum = CAPS[args.split]
+    if args.cap_usd is None:
+        args.cap_usd = maximum
+    if not args.cap_usd.is_finite() or not 0 < args.cap_usd <= maximum:
+        parser.error(f"cap must be positive and at most USD {maximum}")
     units = args.cap_usd * 10_000_000
     if units != int(units):
         parser.error("cap must be in units of USD 0.0000001")
-    tasks = corpus.load()
+    tasks, digest = corpus.load_with_digest(args.split)
     random.Random(SEED).shuffle(tasks)
-    identity = run_identity(tasks, int(units), args.offline)
+    identity = run_identity(tasks, int(units), args.offline, args.split, digest)
     if not args.resume:
         args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
     if args.out.is_symlink() or args.out.stat().st_mode & 0o077:

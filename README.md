@@ -37,12 +37,21 @@ python3 -m sql_repair_eval run --split dev --offline --out runs/demo1 --resume
 The offline control submits three initial queries and one repair from the
 gold fixture per task. It intentionally misses several gates. Only an authorized
 paid run should replace `--offline` with `--key-file PATH` in a fresh directory.
-The dev cap defaults to USD 0.95. Use `--cap-usd` to lower it. Two concurrent
+The original `dev` cap defaults to USD 0.95. The recalibration uses
+`--split dev_r` with a USD 1.10 cap. Use `--cap-usd` to lower either cap.
+The recalibration requires a separately authored `data/dev_r.json` with IDs
+`dev_r01` through `dev_r12`. The loader checks the corresponding slot's
+validator and reference and pins the actual file digest for resume. If new
+tasks change the schema or semantics, update those functions before use.
+A missing file stops the run before key access. Two concurrent
 blocks can overlap evaluation and transport. The ledger serializes dispatches.
 The runner checks the corpus digest, all 324 fixtures against legal domains
 and references, and all prompts before dispatch. The seed is 20261222.
 
-Keep the directory private. The ledger and checkpoints retain raw outputs.
+Keep the directory private. Each PR.json retains the scrubbed probe text,
+token diagnostics and one-based rejected case indices with reasons. Each
+numbered slot checkpoint stores judge diagnostics on its final turn under
+`judge`. Both are excluded from the public evidence and reports.
 For analysis use results.json, which contains scores, normalized query digests,
 usage totals and probe audit flags. Reproduction writes summary.json, summary.csv
 and report.md including the M1 checklist. A completed mock run validates the

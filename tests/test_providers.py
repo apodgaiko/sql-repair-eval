@@ -42,7 +42,7 @@ class TestGuard(unittest.TestCase):
         self.assertEqual(guard.cap, 56000000)
         guard.call("test", p.TERRA, "turn3", [])
         ledger = json.loads(self.path.read_bytes())
-        ledger["calls"]["test"]["cost"] = p.CAP - 15871
+        ledger["calls"]["test"]["cost"] = p.CAP - 18431
         self.path.write_text(json.dumps(ledger))
         with self.assertRaisesRegex(p.Stop, "budget"):
             guard.call("new", p.LUNA, "turn1", [])
@@ -60,14 +60,14 @@ class TestGuard(unittest.TestCase):
 
     def test_pending(self):
         for i, update in enumerate([{"usage": None}, {"model": "unknown"}, {"rates": [0,0]},
-                                    {"service_tier":"priority"}, {"usage":dict(prompt_tokens=5,completion_tokens=1537)}]):
+                                    {"service_tier":"priority"}, {"usage":dict(prompt_tokens=5,completion_tokens=2049)}]):
             path = self.path.with_name(str(i))
             guard = p.BudgetGuard(path, lambda body: self.send(body) | update)
             with self.assertRaises(p.Stop):
                 guard.call("a", p.LUNA, "turn1", [])
             with self.assertRaisesRegex(p.Stop, "unresolved"):
                 p.BudgetGuard(path, self.send).call("b", p.LUNA, "turn1", [])
-            self.assertEqual(json.loads(path.read_bytes())["calls"]["a"]["cost"],15872)
+            self.assertEqual(json.loads(path.read_bytes())["calls"]["a"]["cost"],18432)
         self.assertEqual(len(self.sent),5)
 
     def test_concurrent_resume(self):
@@ -79,7 +79,7 @@ class TestGuard(unittest.TestCase):
         self.assertEqual(results[0]["reasoning_tokens"],6)
         self.assertEqual(results[0]["cached_tokens"],5)
         request = self.sent[0]
-        self.assertEqual(request["max_completion_tokens"],768)
+        self.assertEqual(request["max_completion_tokens"],2048)
         self.assertEqual(request["service_tier"],"default")
         self.assertTrue(request["stream_options"]["include_usage"])
         self.assertFalse({"temperature", "seed"} & request.keys())
