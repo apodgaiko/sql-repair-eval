@@ -1,5 +1,6 @@
 """Procedural references for legal dev fixtures. No database or answer inputs."""
 from collections import Counter, defaultdict
+from operator import itemgetter
 
 
 def _checkpoints(t):
@@ -159,13 +160,231 @@ def _patches(t):
         yield [patch, approvals, int(-1 not in votes and approvals >= 1 + risk)]
 
 
+def winners(rows, key, rank):
+    best = {}
+    for row in rows:
+        k = key(row)
+        if k not in best or rank(row) > rank(best[k]):
+            best[k] = row
+    return best
+
+
+def checkpoints(t):
+    for job, cutoff in sorted(t['jobs']):
+        saves = (s for s in t['saves'] if s[0] == job and s[5] <= cutoff)
+        latest = winners(saves, itemgetter(2), itemgetter(3, 4))
+        valid = {}
+        # Smaller parent IDs give a topological ordering across shards.
+        for ident in sorted(latest):
+            row = latest[ident]
+            parent = row[8]
+            if not row[6] and (parent is None or parent in valid):
+                valid[ident] = row
+        shards = winners(valid.values(), itemgetter(1), itemgetter(5, 2))
+        yield [job, len(shards), sum(s[7] for s in shards.values())]
+
+
+def sessions(t):
+    for account, in sorted(t['accounts']):
+        events = [e for e in t['events'] if e[0] == account]
+        cancelled = {e[1] for e in events if e[4]}
+        latest = winners(events, itemgetter(1), itemgetter(2))
+        count = longest = units = 0
+        prev = None
+        for _, ident, _, ts, _, amt in sorted(latest.values(), key=itemgetter(3, 1)):
+            if ident in cancelled:
+                continue
+            if prev is None or ts - prev > 300:
+                first = ts
+                count += 1
+            longest = max(longest, ts - first)
+            units += amt
+            prev = ts
+        yield [account, count, longest, units]
+
+
+def timeline(rows):
+    spans = winners(rows, itemgetter(0, 2), itemgetter(4))
+    return {(src, ts): dst for src, dst, a, b, rev in spans.values()
+            for ts in range(a, b)}
+
+
+def ownership(t):
+    teams = timeline(t['history'])
+    seconds = Counter()
+    for ticket, agent, start, end in t['tickets']:
+        for ts in range(start, 100 if end is None else min(end, 100)):
+            seconds[teams.get((agent, ts), 0)] += 1
+    return [[team, n] for team, n in sorted(seconds.items())]
+
+
+def covered(rows, ids):
+    return {ts for ident, a, b in rows if ident in ids for ts in range(a, b)}
+
+
+def breach(t):
+    for service, in t['services']:
+        down = covered(t['outages'], {service})
+        down &= covered(t['sla_windows'], {service})
+        down -= covered(t['maintenance'], {service})
+        yield [service, len(down)]
+
+
+def split(t):
+    for i, gross in sorted(t['invoices']):
+        left = {c: (w, cap) for inv, c, w, cap, active in t['centers']
+                if inv == i and active and w}
+        net = gross - sum(amt for inv, amt in t['reversals'] if inv == i)
+        budget = min(max(0, net), sum(cap for w, cap in left.values()))
+        paid = {}
+        while left:
+            total = sum(w for w, cap in left.values())
+            binding = [c for c, (w, cap) in left.items() if budget*w >= cap*total]
+            if binding:
+                for c in binding:
+                    _, paid[c] = left.pop(c)
+                    budget -= paid[c]
+                continue
+            remainders = []
+            for c, (w, cap) in left.items():
+                paid[c], rem = divmod(budget*w, total)
+                remainders.append((-rem, c))
+            spare = budget - sum(paid[c] for c in left)
+            for _, c in sorted(remainders)[:spare]:
+                paid[c] += 1
+            break
+        for c in sorted(paid):
+            yield [i, c, paid[c]]
+
+
+def ballots(t):
+    links = dict(t['delegations'])
+    # Self links and both sides of any two-cycle disappear simultaneously.
+    links = {a: b for a, b in links.items() if links.get(b) != a}
+    for j, r, q in sorted(t['jobs']):
+        votes = winners((v for v in t['votes'] if v[:2] == [j, r]),
+                        itemgetter(2), itemgetter(3, 4))
+        conflicts = {v for job, v in t['conflicts'] if job == j}
+        n = yes = total = 0
+        for owner, weight in t['voters']:
+            path = [owner]
+            while path[-1] in links:
+                path.append(links[path[-1]])
+            vote = votes.get(path[-1])
+            if conflicts.intersection(path) or vote is None or vote[5] is None:
+                continue
+            n += 1
+            total += weight
+            yes += vote[5]*weight
+        yield [j, n, yes, total, int(n >= q and 3*yes > 2*total)]
+
+
+def readiness(t):
+    for service, now, start, end, quorum, retired in sorted(t['services']):
+        chosen = {}
+        for s, region, ident, ts, rollback in t['ledger']:
+            if retired or s != service or ts > now:
+                continue
+            if rollback is not None and rollback <= now:
+                continue
+            if start <= now < end and ts >= start:
+                continue
+            chosen[region] = max(chosen.get(region, (0, 0)), (ts, ident))
+        yield [service, len(chosen), sum(i for _, i in chosen.values()),
+               int(len(chosen) >= quorum)]
+
+
+def delivery(t):
+    sends = winners(t['sends'], itemgetter(0, 1), itemgetter(2))
+    for endpoint, in sorted(t['endpoints']):
+        timely = late = dropped = 0
+        for e, msg, attempt, sent in sends.values():
+            if e != endpoint:
+                continue
+            ack = min((ts for a, m, n, ts in t['acks']
+                       if (a, m, n) == (e, msg, attempt)), default=None)
+            if ack is None:
+                dropped += 1
+                continue
+            _, threshold = max((since, limit) for a, since, limit in t['sla']
+                               if a == e and since <= sent)
+            if ack - sent <= threshold:
+                timely += 1
+            else:
+                late += 1
+        yield [endpoint, timely, late, dropped]
+
+
+def charges(t):
+    pools = timeline(t['nodes'])
+    centers = timeline(t['pools'])
+    totals = {c: 0 for c, active in t['centers'] if active}
+    for ident, node, ts, cents in t['charges']:
+        pool = pools.get((node, ts))
+        center = centers.get((pool, ts))
+        if center in totals and ts not in covered(t['maintenance'], {pool}):
+            totals[center] += cents
+    return [[c, n] for c, n in totals.items()]
+
+
+def impact(t):
+    for s, in t['services']:
+        assets = {asset for service, asset in t['links'] if service == s}
+        down = covered(t['outages'], assets) - covered(t['maintenance'], {s})
+        longest = 0
+        for ts in sorted(down):
+            if ts-1 not in down:
+                start = ts
+            longest = max(longest, ts-start+1)
+        yield [s, len(down), longest]
+
+
+def settlements(t):
+    for m, bps, cap in sorted(t['merchants']):
+        net = 0
+        for merchant, ts, seq, kind, amt in sorted(t['events']):
+            if merchant != m:
+                continue
+            if kind:
+                net -= amt
+            else:
+                taxable = max(0, amt + min(net, 0))
+                net += amt - min(cap, taxable*bps//10000)
+        yield [m, net]
+
+
+def patches(t):
+    staff = {v: (team, senior) for v, team, senior in t['staff']}
+    for p, author, rev, high in sorted(t['patches']):
+        current = (r for r in t['reviews'] if r[0] == p and r[1] == rev)
+        reviews = winners(current, itemgetter(2), itemgetter(3, 4))
+        approvals = seniors = 0
+        blocked = False
+        for v, row in reviews.items():
+            team, senior = staff[v]
+            if team == staff[author][0]:
+                continue
+            if row[5] == 1:
+                approvals += 1
+                seniors += senior
+            elif row[5] == -1 and senior:
+                blocked = True
+        approved = approvals >= 2 and seniors >= 1 if high else approvals >= 1
+        status = 'blocked' if blocked else 'approved' if approved else 'pending'
+        yield [p, approvals, seniors, status]
+
+
 _REFERENCES = {
     "dev_01": _checkpoints, "dev_02": _receipts, "dev_03": _tickets,
     "dev_04": _availability, "dev_05": _allocations, "dev_06": _consensus,
     "dev_07": _promotions, "dev_08": _webhooks, "dev_09": _charges,
     "dev_10": _alerts, "dev_11": _payouts, "dev_12": _patches,
+    "dev_r01": checkpoints, "dev_r02": sessions, "dev_r03": ownership,
+    "dev_r04": breach, "dev_r05": split, "dev_r06": ballots,
+    "dev_r07": readiness, "dev_r08": delivery, "dev_r09": charges,
+    "dev_r10": impact, "dev_r11": settlements, "dev_r12": patches,
 }
 
 
 def compute(task_id: str, tables: dict) -> list[list]:
-    return list(_REFERENCES[task_id.replace("dev_r", "dev_")](tables))
+    return list(_REFERENCES[task_id](tables))

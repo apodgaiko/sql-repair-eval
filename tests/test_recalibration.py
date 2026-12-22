@@ -126,37 +126,33 @@ class RecalibrationSplit(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.path = self.root/"dev_r.json"
+        self.path = corpus.DATA.with_name("dev_r.json")
         self.out = self.root/"run"
         self.argv = ["run", "--split", "dev_r", "--offline", "--out", str(self.out),
                      "--concurrency", "2"]
-        # Only temporary stand-ins exercise the routing. Never publish a renamed wave.
-        self.records = json.loads(corpus.DATA.read_bytes())
-        for i, record in enumerate(self.records, 1):
-            record["task_id"] = f"dev_r{i:02}"
-            for group in ("public_cases", "hidden_cases"):
-                for fixture in record[group]:
-                    fixture["case_id"] = fixture["case_id"].replace("dev_", "dev_r")
-        redirect = patch.object(corpus, "DATA", self.root/"dev.json")
-        redirect.start()
-        self.addCleanup(redirect.stop)
 
     def test_missing_or_invalid(self):
-        with self.assertRaisesRegex(FileNotFoundError, "dev_r.json"):
-            pilot.main(self.argv)
-        self.records[0]["stratum"] = "wrong"
-        self.path.write_text(json.dumps(self.records))
-        with self.assertRaisesRegex(ValueError, "slot"):
-            pilot.main(self.argv)
-        self.records[0]["stratum"] = corpus.FAMILIES[0]
-        self.records[0]["issue"] = "hidden"
-        self.path.write_text(json.dumps(self.records))
-        with self.assertRaisesRegex(ValueError, "hint"):
-            pilot.main(self.argv)
+        records = pilot.read(self.path)
+        temporary = self.root/"dev_r.json"
+        with patch.object(corpus, "DATA", self.root/"dev.json"):
+            with self.assertRaisesRegex(FileNotFoundError, "dev_r.json"):
+                pilot.main(self.argv)
+            records[0]["stratum"] = "wrong"
+            temporary.write_text(json.dumps(records))
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                pilot.main(self.argv)
+            with patch.object(corpus, "DEV_R_DIGEST", hashlib.sha256(temporary.read_bytes()).hexdigest()):
+                with self.assertRaisesRegex(ValueError, "slot"):
+                    pilot.main(self.argv)
+            records[0]["stratum"] = corpus.FAMILIES[0]
+            records[0]["issue"] = "hidden"
+            temporary.write_text(json.dumps(records))
+            with patch.object(corpus, "DEV_R_DIGEST", hashlib.sha256(temporary.read_bytes()).hexdigest()):
+                with self.assertRaisesRegex(ValueError, "hint"):
+                    pilot.main(self.argv)
         self.assertFalse(self.out.exists())
 
     def test_replay(self):
-        self.path.write_text(json.dumps(self.records))
         tasks = corpus.load("dev_r")
         for i, (view, record) in enumerate(tasks, 1):
             self.assertEqual(view.name, f"dev_r{i:02}")
@@ -165,7 +161,10 @@ class RecalibrationSplit(unittest.TestCase):
         pilot.main(self.argv)
         ledger = (self.out/"budget.json").read_bytes()
         self.assertEqual(json.loads(ledger)["cap"], 11000000)
-        pilot.main(self.argv+["--resume"])
+        self.assertEqual(len(json.loads(ledger)["calls"]), 120)
+        with patch.object(pilot, "mock_provider") as provider:
+            pilot.main(self.argv+["--resume"])
+            provider.return_value.assert_not_called()
         self.assertEqual(ledger, (self.out/"budget.json").read_bytes())
         summary = pilot.read(self.out/"summary.json")
         self.assertEqual(summary["run"]["split"], "dev_r")
@@ -181,6 +180,8 @@ class RecalibrationSplit(unittest.TestCase):
         for file in ("results.json", "summary.json", "summary.csv", "report.md"):
             for field in ("finish_reason", "reasoning_tokens", "completion_tokens", '"text"'):
                 self.assertNotIn(field, (self.out/file).read_text())
-        self.path.write_text(json.dumps(self.records, indent=1))
+        identity = pilot.read(self.out/"run.json")
+        identity["corpus"] = "changed"
+        (self.out/"run.json").write_text(json.dumps(identity))
         with self.assertRaisesRegex(ValueError, "identity"):
             pilot.main(self.argv+["--resume"])

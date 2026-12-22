@@ -39,10 +39,8 @@ gold fixture per task. It intentionally misses several gates. Only an authorized
 paid run should replace `--offline` with `--key-file PATH` in a fresh directory.
 The original `dev` cap defaults to USD 0.95. The recalibration uses
 `--split dev_r` with a USD 1.10 cap. Use `--cap-usd` to lower either cap.
-The recalibration requires a separately authored `data/dev_r.json` with IDs
-`dev_r01` through `dev_r12`. The loader checks the corresponding slot's
-validator and reference and pins the actual file digest for resume. If new
-tasks change the schema or semantics, update those functions before use.
+The recalibration corpus in `data/dev_r.json` has its own pinned digest,
+schema validators and independent references for `dev_r01` through `dev_r12`.
 A missing file stops the run before key access. Two concurrent
 blocks can overlap evaluation and transport. The ledger serializes dispatches.
 The runner checks the corpus digest, all 324 fixtures against legal domains
