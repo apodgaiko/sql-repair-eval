@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1040" width="1400" height="1040" role="img" aria-labelledby="title desc">
+  <title id="title">K1 paired decisions on public-passing SQL</title>
+  <desc id="desc">Probe checks have higher strict utility. The pointwise judge has higher fallback utility. Both paired differences include zero in their 95% intervals.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="1400" height="1040" fill="white" />
+    <text x="42" y="48" fill="#435c70" font-size="18" font-weight="700" text-anchor="start">K1    /    48 CONSTRUCTED SQL PAIRS</text>
+    <text x="42" y="99" fill="#142b40" font-size="36" font-weight="700" text-anchor="start">The judge caught 12 more bugs and rejected 10 more valid queries</text>
+    <text x="42" y="139" fill="#435c70" font-size="22" font-weight="400" text-anchor="start">V   Public checks only          P   Generated probe checks          J   Pointwise judge</text>
+    <line x1="42" y1="164" x2="1358" y2="164" stroke="#d7e0e7" stroke-width="1" />
+    <line x1="770" y1="188" x2="770" y2="962" stroke="#d7e0e7" stroke-width="1" />
+    <text x="42" y="211" fill="#142b40" font-size="27" font-weight="700" text-anchor="start">A    Chance of shipping a valid query</text>
+    <text x="42" y="246" fill="#435c70" font-size="20" font-weight="400" text-anchor="start">Dots show mean utility. Lines show 95% bootstrap intervals.</text>
+    <text x="203.0" y="288" fill="#435c70" font-size="18" font-weight="400" text-anchor="middle">0%</text>
+    <line x1="203.0" y1="303" x2="203.0" y2="522" stroke="#d7e0e7" stroke-width="1" />
+    <text x="308.0" y="288" fill="#435c70" font-size="18" font-weight="400" text-anchor="middle">25%</text>
+    <line x1="308.0" y1="303" x2="308.0" y2="522" stroke="#d7e0e7" stroke-width="1" />
+    <text x="413.0" y="288" fill="#435c70" font-size="18" font-weight="400" text-anchor="middle">50%</text>
+    <line x1="413.0" y1="303" x2="413.0" y2="522" stroke="#99a9b7" stroke-width="1" />
+    <text x="518.0" y="288" fill="#435c70" font-size="18" font-weight="400" text-anchor="middle">75%</text>
+    <line x1="518.0" y1="303" x2="518.0" y2="522" stroke="#d7e0e7" stroke-width="1" />
+    <text x="623.0" y="288" fill="#435c70" font-size="18" font-weight="400" text-anchor="middle">100%</text>
+    <line x1="623.0" y1="303" x2="623.0" y2="522" stroke="#d7e0e7" stroke-width="1" />
+    <text x="42" y="359" fill="#142b40" font-size="21" font-weight="700" text-anchor="start">Strict</text>
+    <text x="161" y="327" fill="#526578" font-size="20" font-weight="700" text-anchor="middle">V</text>
+    <circle cx="413.0" cy="320" r="8" fill="#526578" />
+    <text x="730" y="327" fill="#526578" font-size="20" font-weight="700" text-anchor="end">50.00%</text>
+    <text x="161" y="358" fill="#0067a5" font-size="20" font-weight="700" text-anchor="middle">P</text>
+    <line x1="483.0" y1="351" x2="557.375" y2="351" stroke="#0067a5" stroke-width="4" />
+    <line x1="483.0" y1="344" x2="483.0" y2="358" stroke="#0067a5" stroke-width="3" />
+    <line x1="557.375" y1="344" x2="557.375" y2="358" stroke="#0067a5" stroke-width="3" />
+    <circle cx="522.375" cy="351" r="8" fill="#0067a5" />
+    <text x="730" y="358" fill="#0067a5" font-size="20" font-weight="700" text-anchor="end">76.04%</text>
+    <text x="161" y="389" fill="#b74810" font-size="20" font-weight="700" text-anchor="middle">J</text>
+    <line x1="434.875" y1="382" x2="539.875" y2="382" stroke="#b74810" stroke-width="4" />
+    <line x1="434.875" y1="375" x2="434.875" y2="389" stroke="#b74810" stroke-width="3" />
+    <line x1="539.875" y1="375" x2="539.875" y2="389" stroke="#b74810" stroke-width="3" />
+    <circle cx="487.375" cy="382" r="8" fill="#b74810" />
+    <text x="730" y="389" fill="#b74810" font-size="20" font-weight="700" text-anchor="end">67.71%</text>
+    <text x="42" y="488" fill="#142b40" font-size="21" font-weight="700" text-anchor="start">Fallback</text>
+    <text x="161" y="456" fill="#526578" font-size="20" font-weight="700" text-anchor="middle">V</text>
+    <circle cx="413.0" cy="449" r="8" fill="#526578" />
+    <text x="730" y="456" fill="#526578" font-size="20" font-weight="700" text-anchor="end">50.00%</text>
+    <text x="161" y="487" fill="#0067a5" font-size="20" font-weight="700" text-anchor="middle">P</text>
+    <line x1="518.0" y1="480" x2="570.5" y2="480" stroke="#0067a5" stroke-width="4" />
+    <line x1="518.0" y1="473" x2="518.0" y2="487" stroke="#0067a5" stroke-width="3" />
+    <line x1="570.5" y1="473" x2="570.5" y2="487" stroke="#0067a5" stroke-width="3" />
+    <circle cx="544.25" cy="480" r="8" fill="#0067a5" />
+    <text x="730" y="487" fill="#0067a5" font-size="20" font-weight="700" text-anchor="end">81.25%</text>
+    <text x="161" y="518" fill="#b74810" font-size="20" font-weight="700" text-anchor="middle">J</text>
+    <line x1="526.75" y1="511" x2="579.25" y2="511" stroke="#b74810" stroke-width="4" />
+    <line x1="526.75" y1="504" x2="526.75" y2="518" stroke="#b74810" stroke-width="3" />
+    <line x1="579.25" y1="504" x2="579.25" y2="518" stroke="#b74810" stroke-width="3" />
+    <circle cx="553.0" cy="511" r="8" fill="#b74810" />
+    <text x="730" y="518" fill="#b74810" font-size="20" font-weight="700" text-anchor="end">83.33%</text>
+    <line x1="42" y1="413" x2="735" y2="413" stroke="#d7e0e7" stroke-width="1" />
+    <text x="42" y="573" fill="#142b40" font-size="24" font-weight="700" text-anchor="start">Which candidates passed?</text>
+    <text x="728" y="573" fill="#435c70" font-size="18" font-weight="400" text-anchor="end">8 pairs per family</text>
+    <rect x="42" y="596" width="18" height="18" fill="#006e68" />
+    <text x="68" y="612" fill="#142b40" font-size="19" font-weight="400" text-anchor="start">Gold only</text>
+    <rect x="220" y="596" width="18" height="18" fill="#a8d8ef" />
+    <text x="246" y="612" fill="#142b40" font-size="19" font-weight="400" text-anchor="start">Both</text>
+    <rect x="354" y="596" width="18" height="18" fill="#f5bd56" />
+    <text x="380" y="612" fill="#142b40" font-size="19" font-weight="400" text-anchor="start">Neither</text>
+    <rect x="526" y="596" width="18" height="18" fill="#8b4e8c" />
+    <text x="552" y="612" fill="#142b40" font-size="19" font-weight="400" text-anchor="start">Bug only</text>
+    <text x="42" y="662" fill="#142b40" font-size="20" font-weight="400" text-anchor="start">Checkpoints</text>
+    <text x="192" y="651" fill="#0067a5" font-size="17" font-weight="700" text-anchor="middle">P</text>
+    <rect x="216" y="635" width="319.0" height="20" fill="#006e68" />
+    <text x="376.0" y="651" fill="white" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="536.0" y="635" width="191.0" height="20" fill="#a8d8ef" />
+    <text x="632.0" y="651" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">3</text>
+    <text x="192" y="674" fill="#b74810" font-size="17" font-weight="700" text-anchor="middle">J</text>
+    <rect x="216" y="658" width="383.0" height="20" fill="#006e68" />
+    <text x="408.0" y="674" fill="white" font-size="17" font-weight="700" text-anchor="middle">6</text>
+    <rect x="600.0" y="658" width="127.0" height="20" fill="#f5bd56" />
+    <text x="664.0" y="674" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">2</text>
+    <text x="42" y="717" fill="#142b40" font-size="20" font-weight="400" text-anchor="start">Retries</text>
+    <text x="192" y="706" fill="#0067a5" font-size="17" font-weight="700" text-anchor="middle">P</text>
+    <rect x="216" y="690" width="127.0" height="20" fill="#006e68" />
+    <text x="280.0" y="706" fill="white" font-size="17" font-weight="700" text-anchor="middle">2</text>
+    <rect x="344.0" y="690" width="319.0" height="20" fill="#a8d8ef" />
+    <text x="504.0" y="706" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="664.0" y="690" width="63.0" height="20" fill="#f5bd56" />
+    <text x="696.0" y="706" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">1</text>
+    <text x="192" y="729" fill="#b74810" font-size="17" font-weight="700" text-anchor="middle">J</text>
+    <rect x="216" y="713" width="383.0" height="20" fill="#006e68" />
+    <text x="408.0" y="729" fill="white" font-size="17" font-weight="700" text-anchor="middle">6</text>
+    <rect x="600.0" y="713" width="127.0" height="20" fill="#f5bd56" />
+    <text x="664.0" y="729" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">2</text>
+    <text x="42" y="772" fill="#142b40" font-size="20" font-weight="400" text-anchor="start">As-of joins</text>
+    <text x="192" y="761" fill="#0067a5" font-size="17" font-weight="700" text-anchor="middle">P</text>
+    <rect x="216" y="745" width="319.0" height="20" fill="#006e68" />
+    <text x="376.0" y="761" fill="white" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="536.0" y="745" width="63.0" height="20" fill="#a8d8ef" />
+    <text x="568.0" y="761" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">1</text>
+    <rect x="600.0" y="745" width="127.0" height="20" fill="#f5bd56" />
+    <text x="664.0" y="761" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">2</text>
+    <text x="192" y="784" fill="#b74810" font-size="17" font-weight="700" text-anchor="middle">J</text>
+    <rect x="216" y="768" width="319.0" height="20" fill="#006e68" />
+    <text x="376.0" y="784" fill="white" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="536.0" y="768" width="191.0" height="20" fill="#f5bd56" />
+    <text x="632.0" y="784" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">3</text>
+    <text x="42" y="827" fill="#142b40" font-size="20" font-weight="400" text-anchor="start">Maintenance</text>
+    <text x="192" y="816" fill="#0067a5" font-size="17" font-weight="700" text-anchor="middle">P</text>
+    <rect x="216" y="800" width="319.0" height="20" fill="#006e68" />
+    <text x="376.0" y="816" fill="white" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="536.0" y="800" width="191.0" height="20" fill="#a8d8ef" />
+    <text x="632.0" y="816" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">3</text>
+    <text x="192" y="839" fill="#b74810" font-size="17" font-weight="700" text-anchor="middle">J</text>
+    <rect x="216" y="823" width="191.0" height="20" fill="#006e68" />
+    <text x="312.0" y="839" fill="white" font-size="17" font-weight="700" text-anchor="middle">3</text>
+    <rect x="408.0" y="823" width="63.0" height="20" fill="#a8d8ef" />
+    <text x="440.0" y="839" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">1</text>
+    <rect x="472.0" y="823" width="255.0" height="20" fill="#f5bd56" />
+    <text x="600.0" y="839" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">4</text>
+    <text x="42" y="882" fill="#142b40" font-size="20" font-weight="400" text-anchor="start">Allocation</text>
+    <text x="192" y="871" fill="#0067a5" font-size="17" font-weight="700" text-anchor="middle">P</text>
+    <rect x="216" y="855" width="319.0" height="20" fill="#006e68" />
+    <text x="376.0" y="871" fill="white" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="536.0" y="855" width="63.0" height="20" fill="#a8d8ef" />
+    <text x="568.0" y="871" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">1</text>
+    <rect x="600.0" y="855" width="127.0" height="20" fill="#f5bd56" />
+    <text x="664.0" y="871" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">2</text>
+    <text x="192" y="894" fill="#b74810" font-size="17" font-weight="700" text-anchor="middle">J</text>
+    <rect x="216" y="878" width="447.0" height="20" fill="#006e68" />
+    <text x="440.0" y="894" fill="white" font-size="17" font-weight="700" text-anchor="middle">7</text>
+    <rect x="664.0" y="878" width="63.0" height="20" fill="#f5bd56" />
+    <text x="696.0" y="894" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">1</text>
+    <text x="42" y="937" fill="#142b40" font-size="20" font-weight="400" text-anchor="start">Quorum</text>
+    <text x="192" y="926" fill="#0067a5" font-size="17" font-weight="700" text-anchor="middle">P</text>
+    <rect x="216" y="910" width="511.0" height="20" fill="#006e68" />
+    <text x="472.0" y="926" fill="white" font-size="17" font-weight="700" text-anchor="middle">8</text>
+    <text x="192" y="949" fill="#b74810" font-size="17" font-weight="700" text-anchor="middle">J</text>
+    <rect x="216" y="933" width="319.0" height="20" fill="#006e68" />
+    <text x="376.0" y="949" fill="white" font-size="17" font-weight="700" text-anchor="middle">5</text>
+    <rect x="536.0" y="933" width="191.0" height="20" fill="#f5bd56" />
+    <text x="632.0" y="949" fill="#142b40" font-size="17" font-weight="700" text-anchor="middle">3</text>
+    <text x="807" y="211" fill="#142b40" font-size="27" font-weight="700" text-anchor="start">B    What each grader trades off</text>
+    <text x="807" y="246" fill="#435c70" font-size="19" font-weight="400" text-anchor="start">Each bar spans 0–100%. Counts show the denominator.</text>
+    <text x="807" y="303" fill="#142b40" font-size="22" font-weight="700" text-anchor="start">Bugs caught</text>
+    <text x="817" y="346" fill="#0067a5" font-size="20" font-weight="700" text-anchor="middle">P</text>
+    <rect x="843" y="329" width="324" height="20" fill="#e9eff3" />
+    <rect x="843" y="329" width="236.25" height="20" fill="#0067a5" />
+    <text x="1253" y="346" fill="#435c70" font-size="19" font-weight="400" text-anchor="end">35/48</text>
+    <text x="1358" y="346" fill="#142b40" font-size="20" font-weight="700" text-anchor="end">72.9%</text>
+    <text x="817" y="383" fill="#b74810" font-size="20" font-weight="700" text-anchor="middle">J</text>
+    <rect x="843" y="366" width="324" height="20" fill="#e9eff3" />
+    <rect x="843" y="366" width="317.25" height="20" fill="#b74810" />
+    <text x="1253" y="383" fill="#435c70" font-size="19" font-weight="400" text-anchor="end">47/48</text>
+    <text x="1358" y="383" fill="#142b40" font-size="20" font-weight="700" text-anchor="end">97.9%</text>
+    <text x="807" y="443" fill="#142b40" font-size="22" font-weight="700" text-anchor="start">Valid queries rejected</text>
+    <text x="817" y="486" fill="#0067a5" font-size="20" font-weight="700" text-anchor="middle">P</text>
+    <rect x="843" y="469" width="324" height="20" fill="#e9eff3" />
+    <rect x="843" y="469" width="33.75" height="20" fill="#0067a5" />
+    <text x="1253" y="486" fill="#435c70" font-size="19" font-weight="400" text-anchor="end">5/48</text>
+    <text x="1358" y="486" fill="#142b40" font-size="20" font-weight="700" text-anchor="end">10.4%</text>
+    <text x="817" y="523" fill="#b74810" font-size="20" font-weight="700" text-anchor="middle">J</text>
+    <rect x="843" y="506" width="324" height="20" fill="#e9eff3" />
+    <rect x="843" y="506" width="101.25" height="20" fill="#b74810" />
+    <text x="1253" y="523" fill="#435c70" font-size="19" font-weight="400" text-anchor="end">15/48</text>
+    <text x="1358" y="523" fill="#142b40" font-size="20" font-weight="700" text-anchor="end">31.2%</text>
+    <text x="807" y="583" fill="#142b40" font-size="22" font-weight="700" text-anchor="start">Valid among accepted queries</text>
+    <text x="817" y="626" fill="#0067a5" font-size="20" font-weight="700" text-anchor="middle">P</text>
+    <rect x="843" y="609" width="324" height="20" fill="#e9eff3" />
+    <rect x="843" y="609" width="248.7857142857143" height="20" fill="#0067a5" />
+    <text x="1253" y="626" fill="#435c70" font-size="19" font-weight="400" text-anchor="end">43/56</text>
+    <text x="1358" y="626" fill="#142b40" font-size="20" font-weight="700" text-anchor="end">76.8%</text>
+    <text x="817" y="663" fill="#b74810" font-size="20" font-weight="700" text-anchor="middle">J</text>
+    <rect x="843" y="646" width="324" height="20" fill="#e9eff3" />
+    <rect x="843" y="646" width="314.4705882352941" height="20" fill="#b74810" />
+    <text x="1253" y="663" fill="#435c70" font-size="19" font-weight="400" text-anchor="end">33/34</text>
+    <text x="1358" y="663" fill="#142b40" font-size="20" font-weight="700" text-anchor="end">97.1%</text>
+    <line x1="807" y1="704" x2="1358" y2="704" stroke="#d7e0e7" stroke-width="1" />
+    <text x="807" y="747" fill="#142b40" font-size="24" font-weight="700" text-anchor="start">Why valid queries failed</text>
+    <text x="807" y="799" fill="#0067a5" font-size="32" font-weight="700" text-anchor="start">5/5</text>
+    <text x="919" y="786" fill="#142b40" font-size="20" font-weight="700" text-anchor="start">P rejections had a wrong expected row.</text>
+    <text x="919" y="815" fill="#435c70" font-size="20" font-weight="400" text-anchor="start">The Python reference exposes the error.</text>
+    <text x="807" y="892" fill="#b74810" font-size="32" font-weight="700" text-anchor="start">15/48</text>
+    <text x="919" y="879" fill="#142b40" font-size="20" font-weight="700" text-anchor="start">Valid queries got a FAIL verdict from J.</text>
+    <text x="919" y="908" fill="#435c70" font-size="20" font-weight="400" text-anchor="start">The verdict gives no reason to audit.</text>
+    <line x1="42" y1="976" x2="1358" y2="976" stroke="#d7e0e7" stroke-width="1" />
+    <text x="42" y="1014" fill="#435c70" font-size="21" font-weight="400" text-anchor="start">When neither passes, strict scoring gives zero and fallback chooses at random. Both P − J intervals include zero.</text>
+  </g>
+</svg>

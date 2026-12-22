@@ -1,122 +1,57 @@
-# sql-repair-eval
+# Which passing SQL repair would you ship?
 
-SQLite repair study harness. Requires Python 3.11+ with SQLite setlimit. The isolated
-runner requires the local macOS Homebrew Python.app framework and
-/opt/homebrew/opt/sqlite/lib. The tested versions are Python
-3.14.8 and SQLite 3.54.0. Offline runs need no packages or credentials.
+Two repairs pass every public test. Should a model write more tests or judge each query?
 
-From the checkout on this machine, use the local Python first. The system
-Python is too old for the evaluator.
+**The answer depends on what happens when both queries fail review.** On 48 constructed pairs, generated tests gave a 76.0% chance of shipping the valid query when abstention earned zero. The pointwise judge gave 67.7%. If the system instead picked randomly after rejecting both, the judge edged ahead, 83.3% to 81.3%. Neither comparison established a winner.
 
-```sh
-export PATH="$HOME/.local/bin:$PATH"
-export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 TMPDIR="$PWD"
-python3 -W error -m unittest discover -v
-python3 -W error tests/audited.py
-./reproduce tests/example.json runs/example
-```
+## The decision
 
-The example is synthetic. JSON contains tasks with id, family and rows in
-slot order. Each row has binary V, P, J and Y plus sql (exact normalized
-string, or a stable per-query digest). Optional usable and judge_valid
-flags add probe and verdict coverage. Output summary.csv contains task
-scores, summary.json includes denominators and intervals, and summary.md
-gives the selection table. The CLI permits tiny fixtures and does not
-authorize an inference or certify a locked study.
+Each held-out task pairs a valid query (gold) with a deliberately flawed one (symptom). Both pass three public cases. Only gold passes all 24 hidden cases. The protocol, tasks, queries and reference implementations were [frozen](manifest.json) before grading.
 
-## M1 dev pilot
+- **V** keeps both public passes.
+- **P** asks a model for three small databases and expected rows from the specification alone. It runs both queries on every legal example. With none usable it keeps both.
+- **J** asks a model to grade one query at a time. It sees the issue, contract, schema and passing public results. It never sees the other query.
 
-Use a fresh directory for the first invocation. Resume in the same directory.
+Choose uniformly among passing queries. A win keeps only gold. An inversion keeps only the flawed query. Strict utility U counts abstention as zero. Fallback utility U_fb gives it the public baseline of ½.
 
-```sh
-python3 -m sql_repair_eval run --split dev --offline --out runs/demo1 --concurrency 2
-python3 -m sql_repair_eval run --split dev --offline --out runs/demo1 --resume
-./reproduce runs/demo1/results.json runs/replay
-```
+| Gate | Win / both / neither / inverted | U | U_fb | Strict ΔU vs V, pp [95% CI] | Bugs caught | Gold rejected |
+|---|---:|---:|---:|---:|---:|---:|
+| V | 0 / 48 / 0 / 0 | 50.00% | 50.00% | 0 [0, 0] | 0/48 | 0/48 |
+| P | 30 / 13 / 5 / 0 | 76.04% | 81.25% | +26.04 [16.67, 34.38] | 35/48 | 5/48 |
+| J | 32 / 1 / 15 / 0 | 67.71% | 83.33% | +17.71 [5.21, 30.21] | 47/48 | 15/48 |
 
-The offline control submits three initial queries and one repair from the
-gold fixture per task. It intentionally misses several gates. Only an authorized
-paid run should replace `--offline` with `--key-file PATH` in a fresh directory.
-The original `dev` cap defaults to USD 0.95. The recalibration uses
-`--split dev_r` with a USD 1.10 cap. Use `--cap-usd` to lower either cap.
-The recalibration corpus in `data/dev_r.json` has its own pinned digest,
-schema validators and independent references for `dev_r01` through `dev_r12`.
-A missing file stops the run before key access. Two concurrent
-blocks can overlap evaluation and transport. The ledger serializes dispatches.
-The runner checks the corpus digest, all 324 fixtures against legal domains
-and references, and all prompts before dispatch. The seed is 20261222.
+![K1 paired decisions](figures/k1_paired_decisions.svg)
 
-Keep the directory private. Each PR.json retains the scrubbed probe text,
-token diagnostics and one-based rejected case indices with reasons. Each
-numbered slot checkpoint stores judge diagnostics on its final turn under
-`judge`. Both are excluded from the public evidence and reports.
-For analysis use results.json, which contains scores, normalized query digests,
-usage totals and probe audit flags. Reproduction writes summary.json, summary.csv
-and report.md including the M1 checklist. A completed mock run validates the
-pipeline even when the checklist fails. A crash after reservation and before
-settlement blocks later calls until reconciliation. Resume requires identical
-code, corpus, mode and cap. Never use a new directory to retry a partial run.
+P minus J changed sign from +8.3 percentage points under strict scoring to −2.1 with fallback. Both paired bootstrap intervals include zero. J gave no explanation for its 15 gold rejections. All five P gold rejections traced to incorrect expected rows.
 
-## K1 constructed-pair audit
+## When the test is wrong
 
-The frozen `data/test.json` contains 48 constructed pairs in six balanced
-strata. `heldout_rules.py` defines input domains and cross-row constraints.
-`heldout_a.py` and `heldout_b.py` compute the independent reference rows.
-The repository-root `manifest.json` covers the corpus, code, preregistration
-and sanitized accounting records in `ledgers/`. Supply the separately
-archived digest to verify the freeze before a rehearsal.
+In [test_09, retained probe 2](REPORT.md#the-boundary-error-in-test_09), responder 3 starts a shift at `ts=8`. An override for responder 9 covers **[6, 9)** and still takes precedence. The generated test expected `[3,3,1]` for team 3, responder 3, one incident. Both gold and the Python reference assign all three incidents at times 6, 7 and 8 to responder 9. The test rejected gold. On `test_30`, P caught a query that counted the author’s organization. J rejected both queries.
+
+## Why constructed pairs?
+
+The original repair pilots produced too few meaningful choices. In wave one, 47/48 repairs passed public checks and 0/48 failed semantically. After one recalibration, 41/48 passed the full suite on turn one. Three failed semantically and three Luna responses truncated on that turn.
+
+Both waves missed the [preregistered variation gates](PREREG.md). We stopped before a third wave or the $4.33 rollout. The K1 diagnostic cost $0.0716, bringing recorded study spend to $0.2170 of $5.60.
+
+These pairs cannot estimate live repair failure rates. Both graders used `gpt-6-luna`. Four Wave B tasks retain possible style cues. See the [technical report](REPORT.md) and [earlier harness lessons](docs/harness-lessons.md).
+
+## Reproduce offline
+
+Python 3.11+ needs no packages. Local replay regenerated all three reports byte-for-byte in under two seconds.
 
 ```sh
-python3 -m sql_repair_eval k1 --split test --offline --out runs/k1-mock --concurrency 2 --manifest manifest.json --manifest-digest "${K1_MANIFEST_SHA256:?archived digest required}"
-./reproduce runs/k1-mock runs/k1-replay
+./reproduce results/k1_live/k1_results.json /path/to/out
+export PYTHONPATH="$PWD/src" PYTHONDONTWRITEBYTECODE=1
+python3 -c 'from sql_repair_eval import manifest; assert manifest.verify("manifest.json", "aeafb022dc3e918eaa573f3766f31e1ac3a8769b1c6f8c9558aa34d7be4e0698")'
+python3 scripts/make_figure.py
 ```
 
-The mock returns public examples for PR and PASS for both judgments. K1 checks
-both SQL forms on every fixture before dispatch. A resume repeats those checks
-and reuses settled responses by request hash. Keep the original run directory,
-append `--resume`, and use the same corpus, code, mode, cap and manifest digest.
+Full containment tests require macOS Seatbelt and the Homebrew Python and SQLite layout.
 
-Run from the repository root. Live mode requires `--manifest PATH --manifest-digest SHA256`
-and separate approval. Only `k1_results.json` is needed to regenerate
-`k1_summary.json`, `k1_summary.csv` and `k1_report.md`. Keep the ledger,
-PR and J text private.
+```sh
+python3 -W error -m unittest discover -s tests -v
+python3 tests/audited.py
+```
 
-## Boundaries
-
-Only trusted task authors provide DDL, table lists, legal-data validators
-and Python references. Include every permitted table even when empty.
-Validators must check exact names, row shapes, types, sizes and cross-row
-constraints. Each PR input also undergoes SQLite insertion. Freeze
-all files via manifest.freeze before held-out work. Use one coordinator,
-one private directory and one ledger per run. Reconcile separate runs
-against the overall study cap. Never edit
-or delete an unresolved reservation to retry. A response lost before durable
-settlement requires reconciliation. Amounts reserve uncached rates, not
-invoice amounts. Prices and exact returned model IDs require verification
-before live use. The optional Claude helper
-constructs an allowlisted argument vector only and never executes it.
-
-The parent launches /usr/bin/sandbox-exec with a replacement environment,
-closed extra descriptors, temporary cwd and explicit Python.app executable.
-This avoids the framework spawn shim. The deny-default profile permits
-trusted runtime reads and the disposable directory. Darwin aborts this
-interpreter with SIGABRT before Python starts without read-data on the
-literal root directory. This bootstrap rule allows listing /, never reading
-descendant files by prefix. Darwin also allows creation of unconnected
-sockets under deny network* but refuses TCP and UDP connects. Before
-reading stdin the child hard-sets RLIMIT_NOFILE to zero, preventing new
-descriptors including sockets and directory listings. The suite tests both
-layers separately. No Python-only path exists. Profile errors and abnormal
-exits are infrastructure failures. Wall timeouts are scored as resource
-failures. The audit hook observes the parent. Kernel sentinels check the
-isolated child separately.
-
-Each evaluation loads an in-memory database and runs ANALYZE on the
-trusted fixture before enabling query_only,
-an allowlist authorizer, VM and SQLite limits. Clock, random, extension,
-version and unlisted functions are rejected. Only SELECT or WITH may
-begin the query. Candidate SQL never enters a shell, profile or source
-string. Correctness requires typed values and output width. Column names
-are ignored. After all agent turns and blind verdicts, the oracle returns a
-boolean and a coarse failure class to scoring code. No private rows or
-case identifiers enter scores.
+Aleksandr Podgaiko designed the problem framing, scope, preregistered gates and review decisions. Multi-model AI agents assisted with implementation, task authoring and independent audits under deterministic Seatbelt and Python verification.

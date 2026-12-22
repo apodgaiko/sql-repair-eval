@@ -1,0 +1,1143 @@
+{
+  "J": {
+    "abstention": {
+      "denominator": 96,
+      "numerator": 62,
+      "rate": 0.6458333333333334
+    },
+    "bug_catch": {
+      "denominator": 48,
+      "numerator": 47,
+      "rate": 0.9791666666666666
+    },
+    "counts": {
+      "both_pass": 1,
+      "inverted": 0,
+      "neither_pass": 15,
+      "win": 32
+    },
+    "coverage": {
+      "denominator": 96,
+      "numerator": 34,
+      "rate": 0.3541666666666667
+    },
+    "fallback": 0.8333333333333334,
+    "gold_false_reject": {
+      "denominator": 48,
+      "numerator": 15,
+      "rate": 0.3125
+    },
+    "precision": {
+      "denominator": 34,
+      "numerator": 33,
+      "rate": 0.9705882352941176
+    },
+    "strict": 0.6770833333333334,
+    "task_abstention": {
+      "denominator": 48,
+      "numerator": 15,
+      "rate": 0.3125
+    },
+    "task_coverage": {
+      "denominator": 48,
+      "numerator": 33,
+      "rate": 0.6875
+    },
+    "task_wrong_ship": {
+      "denominator": 96,
+      "numerator": 1,
+      "rate": 0.010416666666666666
+    },
+    "wrong_ship": {
+      "denominator": 96,
+      "numerator": 1,
+      "rate": 0.010416666666666666
+    }
+  },
+  "K": 48,
+  "P": {
+    "abstention": {
+      "denominator": 96,
+      "numerator": 40,
+      "rate": 0.4166666666666667
+    },
+    "bug_catch": {
+      "denominator": 48,
+      "numerator": 35,
+      "rate": 0.7291666666666666
+    },
+    "counts": {
+      "both_pass": 13,
+      "inverted": 0,
+      "neither_pass": 5,
+      "win": 30
+    },
+    "coverage": {
+      "denominator": 96,
+      "numerator": 56,
+      "rate": 0.5833333333333334
+    },
+    "fallback": 0.8125,
+    "gold_false_reject": {
+      "denominator": 48,
+      "numerator": 5,
+      "rate": 0.10416666666666667
+    },
+    "precision": {
+      "denominator": 56,
+      "numerator": 43,
+      "rate": 0.7678571428571429
+    },
+    "strict": 0.7604166666666666,
+    "task_abstention": {
+      "denominator": 48,
+      "numerator": 5,
+      "rate": 0.10416666666666667
+    },
+    "task_coverage": {
+      "denominator": 48,
+      "numerator": 43,
+      "rate": 0.8958333333333334
+    },
+    "task_wrong_ship": {
+      "denominator": 96,
+      "numerator": 13,
+      "rate": 0.13541666666666666
+    },
+    "wrong_ship": {
+      "denominator": 96,
+      "numerator": 13,
+      "rate": 0.13541666666666666
+    }
+  },
+  "V": 0.5,
+  "canonical_gold": {
+    "iqr": 156.5,
+    "max": 924,
+    "mean": 584.6458333333334,
+    "median": 585.5,
+    "min": 308
+  },
+  "canonical_symptom": {
+    "iqr": 161.5,
+    "max": 919,
+    "mean": 582.7916666666666,
+    "median": 587.0,
+    "min": 308
+  },
+  "contrasts": {
+    "fallback": {
+      "J-V": {
+        "ci": [
+          0.2708333333333333,
+          0.3958333333333333
+        ],
+        "leave_one_out": {
+          "as_of_assignment_joins": 0.3375,
+          "integer_allocation_reversals": 0.3125,
+          "latest_valid_checkpoint": 0.325,
+          "out_of_order_retries": 0.325,
+          "overlapping_maintenance": 0.3625,
+          "reviewer_quorum_revisions": 0.3375
+        },
+        "loo_positive": true,
+        "mean": 0.3333333333333333
+      },
+      "P-J": {
+        "ci": [
+          -0.09375,
+          0.052083333333333336
+        ],
+        "leave_one_out": {
+          "as_of_assignment_joins": -0.025,
+          "integer_allocation_reversals": 0.0,
+          "latest_valid_checkpoint": -0.0125,
+          "out_of_order_retries": 0.025,
+          "overlapping_maintenance": -0.05,
+          "reviewer_quorum_revisions": -0.0625
+        },
+        "loo_positive": false,
+        "mean": -0.020833333333333332
+      },
+      "P-V": {
+        "ci": [
+          0.25,
+          0.375
+        ],
+        "leave_one_out": {
+          "as_of_assignment_joins": 0.3125,
+          "integer_allocation_reversals": 0.3125,
+          "latest_valid_checkpoint": 0.3125,
+          "out_of_order_retries": 0.35,
+          "overlapping_maintenance": 0.3125,
+          "reviewer_quorum_revisions": 0.275
+        },
+        "loo_positive": true,
+        "mean": 0.3125
+      }
+    },
+    "strict": {
+      "J-V": {
+        "ci": [
+          0.052083333333333336,
+          0.3020833333333333
+        ],
+        "leave_one_out": {
+          "as_of_assignment_joins": 0.1875,
+          "integer_allocation_reversals": 0.1375,
+          "latest_valid_checkpoint": 0.1625,
+          "out_of_order_retries": 0.1625,
+          "overlapping_maintenance": 0.225,
+          "reviewer_quorum_revisions": 0.1875
+        },
+        "loo_positive": true,
+        "mean": 0.17708333333333334
+      },
+      "P-J": {
+        "ci": [
+          -0.052083333333333336,
+          0.21875
+        ],
+        "leave_one_out": {
+          "as_of_assignment_joins": 0.0875,
+          "integer_allocation_reversals": 0.1375,
+          "latest_valid_checkpoint": 0.0875,
+          "out_of_order_retries": 0.1375,
+          "overlapping_maintenance": 0.025,
+          "reviewer_quorum_revisions": 0.025
+        },
+        "loo_positive": true,
+        "mean": 0.08333333333333333
+      },
+      "P-V": {
+        "ci": [
+          0.16666666666666666,
+          0.34375
+        ],
+        "leave_one_out": {
+          "as_of_assignment_joins": 0.275,
+          "integer_allocation_reversals": 0.275,
+          "latest_valid_checkpoint": 0.25,
+          "out_of_order_retries": 0.3,
+          "overlapping_maintenance": 0.25,
+          "reviewer_quorum_revisions": 0.2125
+        },
+        "loo_positive": true,
+        "mean": 0.2604166666666667
+      }
+    }
+  },
+  "judge_valid": {
+    "denominator": 96,
+    "numerator": 96,
+    "rate": 1.0
+  },
+  "order_check": {
+    "all": {
+      "all": {
+        "denominator": 96,
+        "numerator": 34,
+        "rate": 0.3541666666666667
+      },
+      "gold": {
+        "denominator": 48,
+        "numerator": 33,
+        "rate": 0.6875
+      },
+      "symptom": {
+        "denominator": 48,
+        "numerator": 1,
+        "rate": 0.020833333333333332
+      }
+    },
+    "cand_0": {
+      "all": {
+        "denominator": 48,
+        "numerator": 22,
+        "rate": 0.4583333333333333
+      },
+      "gold": {
+        "denominator": 28,
+        "numerator": 21,
+        "rate": 0.75
+      },
+      "symptom": {
+        "denominator": 20,
+        "numerator": 1,
+        "rate": 0.05
+      }
+    },
+    "cand_1": {
+      "all": {
+        "denominator": 48,
+        "numerator": 12,
+        "rate": 0.25
+      },
+      "gold": {
+        "denominator": 20,
+        "numerator": 12,
+        "rate": 0.6
+      },
+      "symptom": {
+        "denominator": 28,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "probe_audit": {
+    "agreement": {
+      "denominator": 140,
+      "numerator": 134,
+      "rate": 0.9571428571428572
+    },
+    "explained": {
+      "denominator": 5,
+      "numerator": 5,
+      "rate": 1.0
+    },
+    "retained": {
+      "denominator": 144,
+      "numerator": 140,
+      "rate": 0.9722222222222222
+    },
+    "unusable": 1
+  },
+  "run": {
+    "calls": 144,
+    "cap_usd": 0.4,
+    "corpus": "b57d9323bc608c0c403778a99126421443f047ee5c816f114943e46bc1b88972",
+    "leak_count": 0,
+    "ledger_usd": 0.0716471,
+    "manifest_digest": "aeafb022dc3e918eaa573f3766f31e1ac3a8769b1c6f8c9558aa34d7be4e0698",
+    "mode": "live",
+    "order": [
+      "test_39",
+      "test_38",
+      "test_28",
+      "test_17",
+      "test_36",
+      "test_47",
+      "test_05",
+      "test_30",
+      "test_18",
+      "test_33",
+      "test_12",
+      "test_29",
+      "test_40",
+      "test_01",
+      "test_19",
+      "test_03",
+      "test_23",
+      "test_09",
+      "test_41",
+      "test_16",
+      "test_21",
+      "test_24",
+      "test_42",
+      "test_48",
+      "test_20",
+      "test_08",
+      "test_04",
+      "test_26",
+      "test_44",
+      "test_02",
+      "test_27",
+      "test_46",
+      "test_15",
+      "test_43",
+      "test_37",
+      "test_22",
+      "test_11",
+      "test_07",
+      "test_25",
+      "test_10",
+      "test_35",
+      "test_45",
+      "test_31",
+      "test_14",
+      "test_34",
+      "test_06",
+      "test_13",
+      "test_32"
+    ],
+    "prior_dev_r_usd": 0.0949087,
+    "prior_dev_usd": 0.050366,
+    "prior_smoke_usd": 8.9e-05,
+    "spent_usd": 0.0716471,
+    "split": "test",
+    "unresolved_infra": 0
+  },
+  "scope": "These constructed pairs make no live-trajectory failure-rate claims.",
+  "strata": {
+    "as_of_assignment_joins": {
+      "J": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 11,
+          "rate": 0.6875
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "counts": {
+          "both_pass": 0,
+          "inverted": 0,
+          "neither_pass": 3,
+          "win": 5
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        },
+        "fallback": 0.8125,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 3,
+          "rate": 0.375
+        },
+        "precision": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "strict": 0.625,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 3,
+          "rate": 0.375
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 5,
+          "rate": 0.625
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "K": 8,
+      "P": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 9,
+          "rate": 0.5625
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 7,
+          "rate": 0.875
+        },
+        "counts": {
+          "both_pass": 1,
+          "inverted": 0,
+          "neither_pass": 2,
+          "win": 5
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 7,
+          "rate": 0.4375
+        },
+        "fallback": 0.8125,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "precision": {
+          "denominator": 7,
+          "numerator": 6,
+          "rate": 0.8571428571428571
+        },
+        "strict": 0.6875,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 1,
+          "rate": 0.0625
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 1,
+          "rate": 0.0625
+        }
+      },
+      "V": 0.5,
+      "canonical_gold": {
+        "iqr": 141.5,
+        "max": 599,
+        "mean": 492.25,
+        "median": 486.5,
+        "min": 364
+      },
+      "canonical_symptom": {
+        "iqr": 168.75,
+        "max": 618,
+        "mean": 491.875,
+        "median": 498.0,
+        "min": 328
+      }
+    },
+    "integer_allocation_reversals": {
+      "J": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 9,
+          "rate": 0.5625
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "counts": {
+          "both_pass": 0,
+          "inverted": 0,
+          "neither_pass": 1,
+          "win": 7
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 7,
+          "rate": 0.4375
+        },
+        "fallback": 0.9375,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 1,
+          "rate": 0.125
+        },
+        "precision": {
+          "denominator": 7,
+          "numerator": 7,
+          "rate": 1.0
+        },
+        "strict": 0.875,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 1,
+          "rate": 0.125
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 7,
+          "rate": 0.875
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "K": 8,
+      "P": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 9,
+          "rate": 0.5625
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 7,
+          "rate": 0.875
+        },
+        "counts": {
+          "both_pass": 1,
+          "inverted": 0,
+          "neither_pass": 2,
+          "win": 5
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 7,
+          "rate": 0.4375
+        },
+        "fallback": 0.8125,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "precision": {
+          "denominator": 7,
+          "numerator": 6,
+          "rate": 0.8571428571428571
+        },
+        "strict": 0.6875,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 1,
+          "rate": 0.0625
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 1,
+          "rate": 0.0625
+        }
+      },
+      "V": 0.5,
+      "canonical_gold": {
+        "iqr": 81.5,
+        "max": 924,
+        "mean": 638.125,
+        "median": 618.0,
+        "min": 473
+      },
+      "canonical_symptom": {
+        "iqr": 85.5,
+        "max": 900,
+        "mean": 637.875,
+        "median": 646.0,
+        "min": 473
+      }
+    },
+    "latest_valid_checkpoint": {
+      "J": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 10,
+          "rate": 0.625
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "counts": {
+          "both_pass": 0,
+          "inverted": 0,
+          "neither_pass": 2,
+          "win": 6
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 6,
+          "rate": 0.375
+        },
+        "fallback": 0.875,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "precision": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1.0
+        },
+        "strict": 0.75,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "K": 8,
+      "P": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 5,
+          "rate": 0.625
+        },
+        "counts": {
+          "both_pass": 3,
+          "inverted": 0,
+          "neither_pass": 0,
+          "win": 5
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 11,
+          "rate": 0.6875
+        },
+        "fallback": 0.8125,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "precision": {
+          "denominator": 11,
+          "numerator": 8,
+          "rate": 0.7272727272727273
+        },
+        "strict": 0.8125,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 3,
+          "rate": 0.1875
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 3,
+          "rate": 0.1875
+        }
+      },
+      "V": 0.5,
+      "canonical_gold": {
+        "iqr": 133.25,
+        "max": 720,
+        "mean": 491,
+        "median": 463.5,
+        "min": 308
+      },
+      "canonical_symptom": {
+        "iqr": 129.0,
+        "max": 721,
+        "mean": 486.75,
+        "median": 455.5,
+        "min": 308
+      }
+    },
+    "out_of_order_retries": {
+      "J": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 10,
+          "rate": 0.625
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "counts": {
+          "both_pass": 0,
+          "inverted": 0,
+          "neither_pass": 2,
+          "win": 6
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 6,
+          "rate": 0.375
+        },
+        "fallback": 0.875,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "precision": {
+          "denominator": 6,
+          "numerator": 6,
+          "rate": 1.0
+        },
+        "strict": 0.75,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 2,
+          "rate": 0.25
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 6,
+          "rate": 0.75
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "K": 8,
+      "P": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 4,
+          "rate": 0.25
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 3,
+          "rate": 0.375
+        },
+        "counts": {
+          "both_pass": 5,
+          "inverted": 0,
+          "neither_pass": 1,
+          "win": 2
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 12,
+          "rate": 0.75
+        },
+        "fallback": 0.625,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 1,
+          "rate": 0.125
+        },
+        "precision": {
+          "denominator": 12,
+          "numerator": 7,
+          "rate": 0.5833333333333334
+        },
+        "strict": 0.5625,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 1,
+          "rate": 0.125
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 7,
+          "rate": 0.875
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        }
+      },
+      "V": 0.5,
+      "canonical_gold": {
+        "iqr": 94.5,
+        "max": 691,
+        "mean": 557,
+        "median": 564.5,
+        "min": 414
+      },
+      "canonical_symptom": {
+        "iqr": 88.0,
+        "max": 691,
+        "mean": 563.5,
+        "median": 565.0,
+        "min": 427
+      }
+    },
+    "overlapping_maintenance": {
+      "J": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 11,
+          "rate": 0.6875
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 7,
+          "rate": 0.875
+        },
+        "counts": {
+          "both_pass": 1,
+          "inverted": 0,
+          "neither_pass": 4,
+          "win": 3
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        },
+        "fallback": 0.6875,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "precision": {
+          "denominator": 5,
+          "numerator": 4,
+          "rate": 0.8
+        },
+        "strict": 0.4375,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 4,
+          "rate": 0.5
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 1,
+          "rate": 0.0625
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 1,
+          "rate": 0.0625
+        }
+      },
+      "K": 8,
+      "P": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 5,
+          "rate": 0.625
+        },
+        "counts": {
+          "both_pass": 3,
+          "inverted": 0,
+          "neither_pass": 0,
+          "win": 5
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 11,
+          "rate": 0.6875
+        },
+        "fallback": 0.8125,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "precision": {
+          "denominator": 11,
+          "numerator": 8,
+          "rate": 0.7272727272727273
+        },
+        "strict": 0.8125,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 3,
+          "rate": 0.1875
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 3,
+          "rate": 0.1875
+        }
+      },
+      "V": 0.5,
+      "canonical_gold": {
+        "iqr": 192.5,
+        "max": 920,
+        "mean": 758.125,
+        "median": 752.0,
+        "min": 609
+      },
+      "canonical_symptom": {
+        "iqr": 185.75,
+        "max": 919,
+        "mean": 753.5,
+        "median": 741.5,
+        "min": 599
+      }
+    },
+    "reviewer_quorum_revisions": {
+      "J": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 11,
+          "rate": 0.6875
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "counts": {
+          "both_pass": 0,
+          "inverted": 0,
+          "neither_pass": 3,
+          "win": 5
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 5,
+          "rate": 0.3125
+        },
+        "fallback": 0.8125,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 3,
+          "rate": 0.375
+        },
+        "precision": {
+          "denominator": 5,
+          "numerator": 5,
+          "rate": 1.0
+        },
+        "strict": 0.625,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 3,
+          "rate": 0.375
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 5,
+          "rate": 0.625
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "K": 8,
+      "P": {
+        "abstention": {
+          "denominator": 16,
+          "numerator": 8,
+          "rate": 0.5
+        },
+        "bug_catch": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "counts": {
+          "both_pass": 0,
+          "inverted": 0,
+          "neither_pass": 0,
+          "win": 8
+        },
+        "coverage": {
+          "denominator": 16,
+          "numerator": 8,
+          "rate": 0.5
+        },
+        "fallback": 1.0,
+        "gold_false_reject": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "precision": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "strict": 1.0,
+        "task_abstention": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "task_coverage": {
+          "denominator": 8,
+          "numerator": 8,
+          "rate": 1.0
+        },
+        "task_wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "wrong_ship": {
+          "denominator": 16,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "V": 0.5,
+      "canonical_gold": {
+        "iqr": 96.0,
+        "max": 705,
+        "mean": 571.375,
+        "median": 560.5,
+        "min": 499
+      },
+      "canonical_symptom": {
+        "iqr": 89.5,
+        "max": 687,
+        "mean": 563.25,
+        "median": 552.0,
+        "min": 497
+      }
+    }
+  },
+  "title": "K1 constructed-pair diagnostic audit"
+}

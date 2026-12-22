@@ -27,7 +27,7 @@ class HeldOutCorpus(unittest.TestCase):
         self.assertEqual(len(files["dev_ledger"]), 5)
         self.assertEqual(pilot.scan(folder, ""), 0)
         for p in folder.glob("*.json"):
-            self.assertNotRegex(p.read_text(), r'(?i)sk-|/tmp/|/Users/|"(text|messages|prompt|result|content)"')
+            self.assertNotRegex(p.read_text(), r'(?i)sk-|/(?:tmp|Users)/|"(text|messages|prompt|result|content)"')
         totals = []
         for name in ("smoke_ledger", "dev_budget", "dev_r_budget"):
             ledger = pilot.read(folder/(name+".json"))

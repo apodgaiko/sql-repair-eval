@@ -1,0 +1,3 @@
+# Preserve byte-exact replay outputs, including csv.DictWriter's CRLF records.
+results/k1_live/* -text
+results/k1_live/*.csv whitespace=cr-at-eol
