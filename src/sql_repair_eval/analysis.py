@@ -1,11 +1,11 @@
-"""Offline evidence: JSON list of {id, family, rows:[{sql,V,P,J,Y,...}]}."""
+"""Offline evidence accepts a task list or a pilot envelope with run and tasks."""
 import argparse
 import csv
 import json
 import math
 import random
 import statistics as stats
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 GATES = "VPJ"
@@ -99,13 +99,86 @@ def analyze(tasks):
     return result, scores
 
 
+def dev_summary(tasks, info, result, scores):
+    if ({t["id"] for t in tasks} != {f"dev_{i:02}" for i in range(1,13)}
+            or any(len(t["rows"]) != 4 for t in tasks)):
+        raise ValueError("M1 requires all twelve four-slot pools")
+    rows = [r for t in tasks for r in t["rows"]]
+    errors = Counter(r["hidden_error"] if r["V"] else r["failure"] for r in rows)
+    gates = {}
+
+    def gate(label, value, denominator, low, high):
+        gates[label] = dict(value=value, denominator=denominator, minimum=low,
+                            maximum=high, passed=low <= value <= high)
+
+    gate("Leaks", info["leak_count"], None, 0, 0)
+    gate("Unresolved infrastructure faults", info["unresolved_infra"], None, 0, 0)
+    gate("Format failures", errors["format"], 48, 0, 2)
+    gate("Public passes", sum(r["V"] for r in rows), 48, 24, 48)
+    gate("Semantic failures (20–60%)", errors["semantic"], 48, math.ceil(.2*48), math.floor(.6*48))
+    gate("Mixed pools", result["K_mix"], 12, 6, 12)
+    gate("Valid and false green", result["K_choice"], 12, 4, 12)
+    gate("Usable probe sets", result["usable"]["numerator"], 12, 11, 12)
+    gate("Valid judgments", result["judge_valid"]["numerator"], 48, 47, 48)
+
+    audit = [ok for task in tasks for ok in task["probe_audit"]]
+    feedback = [size for r in rows for size in r["feedback_bytes"]]
+    result.update(run=info, gates=gates, gates_pass=all(g["passed"] for g in gates.values()),
+                  pilot_sd=stats.stdev(s["D"] for s in scores),
+                  probe_expectations=fraction(sum(audit),len(audit)),
+                  failures={k:v for k,v in errors.items() if k is not None},
+                  turns={str(n): sum(r["turns"] == n for r in rows) for n in (1,2,3)},
+                  total_turns=sum(r["turns"] for r in rows), runs=sum(r["runs"] for r in rows),
+                  feedback_count=len(feedback), feedback_bytes=sum(feedback),
+                  max_feedback_bytes=max(feedback,default=0))
+    for score in scores:
+        task = next(t for t in tasks if t["id"] == score["id"])
+        score.update(turns=sum(r["turns"] for r in task["rows"]),
+                     probe_matches=sum(task["probe_audit"]), probes=len(task["probe_audit"]))
+
+
+def checklist(result):
+    info = result["run"]
+    mode = "offline mock" if info["mode"] == "offline" else "live dev"
+    title = "PASS" if result["gates_pass"] else "FAIL"
+    lines = [f"# M1 {mode} gate checklist · {title}", "",
+             "|Gate|Observed|Allowed count|Result|", "|---|---:|---:|---|"]
+    for name, g in result["gates"].items():
+        observed = str(g["value"])
+        if g["denominator"]:
+            observed += f"/{g['denominator']}"
+        verdict = "PASS" if g["passed"] else "FAIL"
+        lines.append(f"|{name}|{observed}|{g['minimum']}–{g['maximum']}|{verdict}|")
+    pr = result["probe_expectations"]
+    turns = result["turns"]
+    lines.extend(["", f"Pilot SD(D_i) {result['pilot_sd']:.6f}. K_mix {result['K_mix']}, "
+                  f"K_choice {result['K_choice']}, K_change {result['K_change']}.",
+                  f"Probe expectations matched the reference on {pr['numerator']}/{pr['denominator']} cases.",
+                  f"{result['total_turns']} turns. One/two/three-turn slots "
+                  f"{turns['1']}/{turns['2']}/{turns['3']}. {result['runs']} RUN actions. "
+                  f"{result['feedback_count']} feedback messages, {result['feedback_bytes']} bytes total, "
+                  f"{result['max_feedback_bytes']} bytes maximum.",
+                  f"{info['calls']} calls. Pilot spend USD {info['spent_usd']:.7f} "
+                  f"against USD {info['cap_usd']:.7f}. Prior smoke USD {info['prior_smoke_usd']:.7f} "
+                  "is separate from this ledger.", ""])
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("evidence", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    result, scores = analyze(json.loads(args.evidence.read_bytes()))
-    out = args.output
+    reproduce(args.evidence, args.output)
+
+
+def reproduce(evidence, out):
+    data = json.loads(evidence.read_bytes())
+    pilot = isinstance(data, dict)
+    tasks = data["tasks"] if pilot else data
+    result, scores = analyze(tasks)
+    if pilot:
+        dev_summary(tasks, data["run"], result, scores)
     out.mkdir(exist_ok=True, parents=True)
     (out/"summary.json").write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
     with (out/"summary.csv").open("w", newline="") as f:
@@ -118,7 +191,10 @@ def main():
     for g in GATES:
         lines.append("|"+g+"|"+"|".join(f"{result[g+x]:.2%}" for x in
                      ("", "_coverage", "_wrong_ship", "_abstain"))+"|")
-    (out/"summary.md").write_text("\n".join(lines)+"\n")
+    if pilot:
+        lines[0] = "#" + lines[0]
+        lines = checklist(result) + lines
+    (out/("report.md" if pilot else "summary.md")).write_text("\n".join(lines)+"\n")
 
 
 if __name__ == "__main__":

@@ -73,6 +73,9 @@ except (db.IntegrityError, db.OperationalError, db.ProgrammingError, OverflowErr
     print(json.dumps({"error": "fixture", "detail": str(exc)[:256]}))
     con.close()
     sys.exit(0)
+# Give SQLite the actual tiny table sizes. Default estimates can favor an
+# index whose incidental order masks missing tie-breaks on crafted fixtures.
+con.execute("ANALYZE")
 con.executescript("PRAGMA query_only=ON; PRAGMA hard_heap_limit=33554432;")
 print(json.dumps(execute(), default=encode, separators=(",", ":")))
 con.close()

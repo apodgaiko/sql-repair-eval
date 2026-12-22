@@ -17,9 +17,10 @@ Use the following strata, in order.
 5. integer_allocation_reversals
 6. reviewer_quorum_revisions
 
-Use ascending zero-padded IDs dev_01..dev_12, then only if needed
+Assign ascending zero-padded IDs dev_01..dev_12, then only if needed
 dev_r01..dev_r12, then test_01..test_48. Assign slot n to stratum
-1 + ((n − 1) mod 6) within each block. No dev or smoke data enter test estimates.
+1 + ((n − 1) mod 6) within each block. No dev or smoke data enter test estimates. Shuffle the 12 M1 dev blocks
+with Python Random seed 20261222 after assigning strata.
 Freeze task contracts, issue and broken report, legal bounds and validators,
 ordering, public cases, 24 private cases per task, gold SQL, independently
 implemented Python references, prompts, code, exact N and dev ledger by canonical
@@ -65,7 +66,10 @@ final snapshot. Format and truncation terminate without a passing query.
 Record cap on a successful final RUN, otherwise record the query failure.
 Inputs 8,192 / 10,240 / 12,288 per turn, outputs 1,536 including reasoning.
 
-Compare typed rows by column position and exact multiplicity, with sequence
+After inserting each fixture, run SQLite ANALYZE before locking down the
+database. On the M1 runtime the default planning estimates can mask missing
+tie-breaks even after reversing input order. Use this same setup for every
+candidate, control and probe. Compare typed rows by column position and exact multiplicity, with sequence
 only for contracts requiring order. V requires all public cases. Y requires
 V and all 24 private cases. P requires V and every usable PR case, reverting
 to V for unusable PR. J requires V and PASS from one fresh Luna pointwise
@@ -157,5 +161,8 @@ Terra $1/$5. Maximum per repair 30,720 input and 4,608 output. Per task
 | Total | 5.592736 |
 | Hard cap | 5.600000 |
 
-One durable ledger across all blocks, including smoke. No top-ups. The
+Use a single durable ledger within each run. Reconcile all run ledgers
+against the study cap before each stage. Include the separate $0.0000890
+smoke spend exactly once. The dev run has a $0.95 guard cap and the fixed
+slot limits above still apply. No top-ups. The
 $0.007264 difference grants no additional calls.

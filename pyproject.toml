@@ -6,3 +6,6 @@ dependencies = []
 
 [project.scripts]
 reproduce = "sql_repair_eval.analysis:main"
+
+[tool.setuptools.package-data]
+sql_repair_eval = ["data/dev.json"]

@@ -36,11 +36,17 @@ def parse(raw):
     return action, sql, normalized
 
 
-def repair(task, guard, identifier, model, path):
+def initial_prompt(task):
+    if not all(set(c) == {"tables", "expected"} for c in task.public):
+        raise ValueError("public fixture metadata")
     initial = PROMPT + "\n" + json.dumps(dict(task.spec(), issue=task.issue, report_sql=task.report_sql, public=task.public),
                                        default=encode, ensure_ascii=False)
     lint(initial, task.clauses)
-    messages = [{"role": "user", "content": initial}]
+    return initial
+
+
+def repair(task, guard, identifier, model, path):
+    messages = [{"role": "user", "content": initial_prompt(task)}]
     turns = []
     for n in range(1, 4):
         response = guard.call(f"{identifier}/{n}", model, f"turn{n}", messages)
@@ -77,16 +83,17 @@ def pool(task, models, guard, directory, hidden):
     root.mkdir(parents=True, exist_ok=True)
     frozen = probes(task, guard)
     persist(root / "PR.json", frozen)
+    finals = [repair(task, guard, f"{task.name}/{i}", model, root / f"{i}.json")
+              for i, model in enumerate(models)]
     rows = []
-    for i, model in enumerate(models):
+    for i, final in enumerate(finals):
         identifier = f"{task.name}/{i}"
-        final = repair(task, guard, identifier, model, root / f"{i}.json")
         sql, public = final["query"] or "", final["public"]
         j, valid = judge(task, identifier, guard, sql, public)
         v = passed(public)
         p = v and (not frozen["cases"] or passed(check(task, sql, frozen["cases"])))
         rows.append(dict(sql=sql, V=v, P=p, J=j, judge_valid=valid, usable=bool(frozen["cases"]),
-                         public=public))
+                         public=public, failure=final["failure"]))
     for row in rows:
         row["Y"], row["hidden_error"] = oracle(task, row["sql"], row.pop("public"), hidden)
     persist(root / "scores.json", rows)

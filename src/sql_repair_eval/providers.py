@@ -114,6 +114,12 @@ def tokens(result, model, bound, limit):
     return a*inp + b*out
 
 
+def request_body(model, messages, limit):
+    return json.dumps(dict(model=model, messages=messages, service_tier="default",
+            max_completion_tokens=limit, stream=True, stream_options={"include_usage": True}),
+            ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
+
+
 class BudgetGuard:
     def __init__(self, path, send, cap=CAP):
         self.path, self.send = Path(path), send
@@ -132,9 +138,7 @@ class BudgetGuard:
         if stage in ("probe", "judge") and model != LUNA:
             raise Stop("blind grades require Luna")
         a, b = RATES[model]
-        body = json.dumps(dict(model=model, messages=messages, service_tier="default",
-            max_completion_tokens=limit, stream=True, stream_options={"include_usage": True}),
-            ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
+        body = request_body(model, messages, limit)
         if len(body) + 1024 > bound:
             raise InputBoundError(stage)  # preflight, before any durable change
         digest = hashlib.sha256(stage.encode() + body).hexdigest()

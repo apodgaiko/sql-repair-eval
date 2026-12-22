@@ -1,9 +1,9 @@
 # sql-repair-eval
 
-Offline M0 harness. Requires Python 3.11+ with SQLite setlimit. The isolated
+SQLite repair study harness. Requires Python 3.11+ with SQLite setlimit. The isolated
 runner requires the local macOS Homebrew Python.app framework and
 /opt/homebrew/opt/sqlite/lib. The tested versions are Python
-3.14.8 and SQLite 3.54.0. No pip install, package download or credentials needed.
+3.14.8 and SQLite 3.54.0. Offline runs need no packages or credentials.
 
 From the checkout on this machine, use the local Python first. The system
 Python is too old for the evaluator.
@@ -24,6 +24,32 @@ scores, summary.json includes denominators and intervals, and summary.md
 gives the selection table. The CLI permits tiny fixtures and does not
 authorize an inference or certify a locked study.
 
+## M1 dev pilot
+
+Use a fresh directory for the first invocation. Resume in the same directory.
+
+```sh
+python3 -m sql_repair_eval run --split dev --offline --out runs/demo1 --concurrency 2
+python3 -m sql_repair_eval run --split dev --offline --out runs/demo1 --resume
+./reproduce runs/demo1/results.json runs/replay
+```
+
+The offline control submits three initial queries and one repair from the
+gold fixture per task. It intentionally misses several gates. Only an authorized
+paid run should replace `--offline` with `--key-file PATH` in a fresh directory.
+The dev cap defaults to USD 0.95. Use `--cap-usd` to lower it. Two concurrent
+blocks can overlap evaluation and transport. The ledger serializes dispatches.
+The runner checks the corpus digest, all 324 fixtures against legal domains
+and references, and all prompts before dispatch. The seed is 20261222.
+
+Keep the directory private. The ledger and checkpoints retain raw outputs.
+For analysis use results.json, which contains scores, normalized query digests,
+usage totals and probe audit flags. Reproduction writes summary.json, summary.csv
+and report.md including the M1 checklist. A completed mock run validates the
+pipeline even when the checklist fails. A crash after reservation and before
+settlement blocks later calls until reconciliation. Resume requires identical
+code, corpus, mode and cap. Never use a new directory to retry a partial run.
+
 ## Boundaries
 
 Only trusted task authors provide DDL, table lists, legal-data validators
@@ -31,11 +57,12 @@ and Python references. Include every permitted table even when empty.
 Validators must check exact names, row shapes, types, sizes and cross-row
 constraints. Each PR input also undergoes SQLite insertion. Freeze
 all files via manifest.freeze before held-out work. Use one coordinator,
-one private run directory and one ledger for all paid stages. Never edit
+one private directory and one ledger per run. Reconcile separate runs
+against the overall study cap. Never edit
 or delete an unresolved reservation to retry. A response lost before durable
 settlement requires reconciliation. Amounts reserve uncached rates, not
 invoice amounts. Prices and exact returned model IDs require verification
-before live use. No live runner ships here. The optional Claude helper
+before live use. The optional Claude helper
 constructs an allowlisted argument vector only and never executes it.
 
 The parent launches /usr/bin/sandbox-exec with a replacement environment,
@@ -53,7 +80,8 @@ exits are infrastructure failures. Wall timeouts are scored as resource
 failures. The audit hook observes the parent. Kernel sentinels check the
 isolated child separately.
 
-Each evaluation loads an in-memory database before enabling query_only,
+Each evaluation loads an in-memory database and runs ANALYZE on the
+trusted fixture before enabling query_only,
 an allowlist authorizer, VM and SQLite limits. Clock, random, extension,
 version and unlisted functions are rejected. Only SELECT or WITH may
 begin the query. Candidate SQL never enters a shell, profile or source
