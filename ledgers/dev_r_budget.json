@@ -1,0 +1,1100 @@
+{
+  "calls": {
+    "dev_r01/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 973,
+      "cost": 5612,
+      "finish_reason": "stop",
+      "input_tokens": 747,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 566,
+      "stage": "turn1"
+    },
+    "dev_r01/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 327,
+      "cost": 2303,
+      "finish_reason": "stop",
+      "input_tokens": 668,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 317,
+      "stage": "judge"
+    },
+    "dev_r01/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1015,
+      "cost": 5822,
+      "finish_reason": "stop",
+      "input_tokens": 747,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 636,
+      "stage": "turn1"
+    },
+    "dev_r01/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 370,
+      "cost": 2491,
+      "finish_reason": "stop",
+      "input_tokens": 641,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 360,
+      "stage": "judge"
+    },
+    "dev_r01/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 881,
+      "cost": 5152,
+      "finish_reason": "stop",
+      "input_tokens": 747,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 486,
+      "stage": "turn1"
+    },
+    "dev_r01/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 795,
+      "cost": 4639,
+      "finish_reason": "stop",
+      "input_tokens": 664,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 781,
+      "stage": "judge"
+    },
+    "dev_r01/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 474,
+      "cost": 31170,
+      "finish_reason": "stop",
+      "input_tokens": 747,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 177,
+      "stage": "turn1"
+    },
+    "dev_r01/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 427,
+      "cost": 2696,
+      "finish_reason": "stop",
+      "input_tokens": 561,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 417,
+      "stage": "judge"
+    },
+    "dev_r01/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 3420,
+      "cost": 17471,
+      "finish_reason": "stop",
+      "input_tokens": 371,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 2642,
+      "stage": "probe"
+    },
+    "dev_r02/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 932,
+      "cost": 5284,
+      "finish_reason": "stop",
+      "input_tokens": 624,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 438,
+      "stage": "turn1"
+    },
+    "dev_r02/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 115,
+      "cost": 1339,
+      "finish_reason": "stop",
+      "input_tokens": 764,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 105,
+      "stage": "judge"
+    },
+    "dev_r02/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 851,
+      "cost": 4879,
+      "finish_reason": "stop",
+      "input_tokens": 624,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 434,
+      "stage": "turn1"
+    },
+    "dev_r02/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 101,
+      "cost": 1183,
+      "finish_reason": "stop",
+      "input_tokens": 678,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 91,
+      "stage": "judge"
+    },
+    "dev_r02/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 832,
+      "cost": 4784,
+      "finish_reason": "stop",
+      "input_tokens": 624,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 415,
+      "stage": "turn1"
+    },
+    "dev_r02/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 100,
+      "cost": 1179,
+      "finish_reason": "stop",
+      "input_tokens": 679,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 90,
+      "stage": "judge"
+    },
+    "dev_r02/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 421,
+      "cost": 27290,
+      "finish_reason": "stop",
+      "input_tokens": 624,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 79,
+      "stage": "turn1"
+    },
+    "dev_r02/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 142,
+      "cost": 1299,
+      "finish_reason": "stop",
+      "input_tokens": 589,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 132,
+      "stage": "judge"
+    },
+    "dev_r02/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 1683,
+      "cost": 8749,
+      "finish_reason": "stop",
+      "input_tokens": 334,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1083,
+      "stage": "probe"
+    },
+    "dev_r03/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1060,
+      "cost": 5854,
+      "finish_reason": "stop",
+      "input_tokens": 554,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 804,
+      "stage": "turn1"
+    },
+    "dev_r03/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 760,
+      "cost": 4266,
+      "finish_reason": "stop",
+      "input_tokens": 466,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 743,
+      "stage": "judge"
+    },
+    "dev_r03/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 904,
+      "cost": 5074,
+      "finish_reason": "stop",
+      "input_tokens": 554,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 647,
+      "stage": "turn1"
+    },
+    "dev_r03/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 374,
+      "cost": 2328,
+      "finish_reason": "stop",
+      "input_tokens": 458,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 364,
+      "stage": "judge"
+    },
+    "dev_r03/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 784,
+      "cost": 4474,
+      "finish_reason": "stop",
+      "input_tokens": 554,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 512,
+      "stage": "turn1"
+    },
+    "dev_r03/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 656,
+      "cost": 3772,
+      "finish_reason": "stop",
+      "input_tokens": 492,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 640,
+      "stage": "judge"
+    },
+    "dev_r03/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 518,
+      "cost": 31440,
+      "finish_reason": "stop",
+      "input_tokens": 554,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 221,
+      "stage": "turn1"
+    },
+    "dev_r03/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 691,
+      "cost": 3968,
+      "finish_reason": "stop",
+      "input_tokens": 513,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 675,
+      "stage": "judge"
+    },
+    "dev_r03/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 2032,
+      "cost": 10468,
+      "finish_reason": "stop",
+      "input_tokens": 308,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1536,
+      "stage": "probe"
+    },
+    "dev_r04/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1010,
+      "cost": 5618,
+      "finish_reason": "stop",
+      "input_tokens": 568,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 677,
+      "stage": "turn1"
+    },
+    "dev_r04/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 211,
+      "cost": 1588,
+      "finish_reason": "stop",
+      "input_tokens": 533,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 201,
+      "stage": "judge"
+    },
+    "dev_r04/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 987,
+      "cost": 5503,
+      "finish_reason": "stop",
+      "input_tokens": 568,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 688,
+      "stage": "turn1"
+    },
+    "dev_r04/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 241,
+      "cost": 1700,
+      "finish_reason": "stop",
+      "input_tokens": 495,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 231,
+      "stage": "judge"
+    },
+    "dev_r04/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 823,
+      "cost": 4683,
+      "finish_reason": "stop",
+      "input_tokens": 568,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 512,
+      "stage": "turn1"
+    },
+    "dev_r04/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 51,
+      "cost": 810,
+      "finish_reason": "stop",
+      "input_tokens": 555,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 41,
+      "stage": "judge"
+    },
+    "dev_r04/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 534,
+      "cost": 32380,
+      "finish_reason": "stop",
+      "input_tokens": 568,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 239,
+      "stage": "turn1"
+    },
+    "dev_r04/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 213,
+      "cost": 1562,
+      "finish_reason": "stop",
+      "input_tokens": 497,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 203,
+      "stage": "judge"
+    },
+    "dev_r04/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 1357,
+      "cost": 7068,
+      "finish_reason": "stop",
+      "input_tokens": 283,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 917,
+      "stage": "probe"
+    },
+    "dev_r05/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "cost": 10932,
+      "finish_reason": "length",
+      "input_tokens": 692,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 2048,
+      "stage": "turn1"
+    },
+    "dev_r05/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 19,
+      "cost": 320,
+      "finish_reason": "stop",
+      "input_tokens": 225,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 9,
+      "stage": "judge"
+    },
+    "dev_r05/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "cost": 10932,
+      "finish_reason": "length",
+      "input_tokens": 692,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 2013,
+      "stage": "turn1"
+    },
+    "dev_r05/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 22,
+      "cost": 335,
+      "finish_reason": "stop",
+      "input_tokens": 225,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 12,
+      "stage": "judge"
+    },
+    "dev_r05/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "cost": 10932,
+      "finish_reason": "length",
+      "input_tokens": 692,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 2048,
+      "stage": "turn1"
+    },
+    "dev_r05/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 20,
+      "cost": 325,
+      "finish_reason": "stop",
+      "input_tokens": 225,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 10,
+      "stage": "judge"
+    },
+    "dev_r05/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1971,
+      "cost": 105470,
+      "finish_reason": "stop",
+      "input_tokens": 692,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 1250,
+      "stage": "turn1"
+    },
+    "dev_r05/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 968,
+      "cost": 5829,
+      "finish_reason": "stop",
+      "input_tokens": 989,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 952,
+      "stage": "judge"
+    },
+    "dev_r05/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 1871,
+      "cost": 9707,
+      "finish_reason": "stop",
+      "input_tokens": 352,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1389,
+      "stage": "probe"
+    },
+    "dev_r06/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1458,
+      "cost": 8087,
+      "finish_reason": "stop",
+      "input_tokens": 797,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 949,
+      "stage": "turn1"
+    },
+    "dev_r06/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 152,
+      "cost": 1573,
+      "finish_reason": "stop",
+      "input_tokens": 813,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 142,
+      "stage": "judge"
+    },
+    "dev_r06/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1778,
+      "cost": 9687,
+      "finish_reason": "stop",
+      "input_tokens": 797,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1206,
+      "stage": "turn1"
+    },
+    "dev_r06/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 218,
+      "cost": 1968,
+      "finish_reason": "stop",
+      "input_tokens": 878,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 208,
+      "stage": "judge"
+    },
+    "dev_r06/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1976,
+      "cost": 10677,
+      "finish_reason": "stop",
+      "input_tokens": 797,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1465,
+      "stage": "turn1"
+    },
+    "dev_r06/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 277,
+      "cost": 2196,
+      "finish_reason": "stop",
+      "input_tokens": 811,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 267,
+      "stage": "judge"
+    },
+    "dev_r06/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 968,
+      "cost": 56370,
+      "finish_reason": "stop",
+      "input_tokens": 797,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 458,
+      "stage": "turn1"
+    },
+    "dev_r06/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 551,
+      "cost": 3568,
+      "finish_reason": "stop",
+      "input_tokens": 813,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 535,
+      "stage": "judge"
+    },
+    "dev_r06/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 4059,
+      "cost": 20714,
+      "finish_reason": "stop",
+      "input_tokens": 419,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 3324,
+      "stage": "probe"
+    },
+    "dev_r07/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 635,
+      "cost": 3806,
+      "finish_reason": "stop",
+      "input_tokens": 631,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 318,
+      "stage": "turn1"
+    },
+    "dev_r07/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 200,
+      "cost": 1582,
+      "finish_reason": "stop",
+      "input_tokens": 582,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 190,
+      "stage": "judge"
+    },
+    "dev_r07/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 751,
+      "cost": 4386,
+      "finish_reason": "stop",
+      "input_tokens": 631,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 433,
+      "stage": "turn1"
+    },
+    "dev_r07/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 305,
+      "cost": 2108,
+      "finish_reason": "stop",
+      "input_tokens": 583,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 295,
+      "stage": "judge"
+    },
+    "dev_r07/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 694,
+      "cost": 4101,
+      "finish_reason": "stop",
+      "input_tokens": 631,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 374,
+      "stage": "turn1"
+    },
+    "dev_r07/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 185,
+      "cost": 1510,
+      "finish_reason": "stop",
+      "input_tokens": 585,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 175,
+      "stage": "judge"
+    },
+    "dev_r07/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 386,
+      "cost": 25610,
+      "finish_reason": "stop",
+      "input_tokens": 631,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 103,
+      "stage": "turn1"
+    },
+    "dev_r07/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 302,
+      "cost": 2046,
+      "finish_reason": "stop",
+      "input_tokens": 536,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 292,
+      "stage": "judge"
+    },
+    "dev_r07/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 2905,
+      "cost": 14870,
+      "finish_reason": "stop",
+      "input_tokens": 345,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 2483,
+      "stage": "probe"
+    },
+    "dev_r08/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 744,
+      "cost": 4390,
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 370,
+      "stage": "turn1"
+    },
+    "dev_r08/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 252,
+      "cost": 1908,
+      "finish_reason": "stop",
+      "input_tokens": 648,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 242,
+      "stage": "judge"
+    },
+    "dev_r08/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 818,
+      "cost": 4760,
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 423,
+      "stage": "turn1"
+    },
+    "dev_r08/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 434,
+      "cost": 2842,
+      "finish_reason": "stop",
+      "input_tokens": 672,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 424,
+      "stage": "judge"
+    },
+    "dev_r08/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 724,
+      "cost": 4290,
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 337,
+      "stage": "turn1"
+    },
+    "dev_r08/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 198,
+      "cost": 1648,
+      "finish_reason": "stop",
+      "input_tokens": 658,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 188,
+      "stage": "judge"
+    },
+    "dev_r08/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 369,
+      "cost": 25150,
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 91,
+      "stage": "turn1"
+    },
+    "dev_r08/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 342,
+      "cost": 2252,
+      "finish_reason": "stop",
+      "input_tokens": 542,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 332,
+      "stage": "judge"
+    },
+    "dev_r08/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 2182,
+      "cost": 11281,
+      "finish_reason": "stop",
+      "input_tokens": 371,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1424,
+      "stage": "probe"
+    },
+    "dev_r09/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1412,
+      "cost": 7774,
+      "finish_reason": "stop",
+      "input_tokens": 714,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1049,
+      "stage": "turn1"
+    },
+    "dev_r09/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 499,
+      "cost": 3106,
+      "finish_reason": "stop",
+      "input_tokens": 611,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 489,
+      "stage": "judge"
+    },
+    "dev_r09/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1366,
+      "cost": 7544,
+      "finish_reason": "stop",
+      "input_tokens": 714,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1024,
+      "stage": "turn1"
+    },
+    "dev_r09/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 438,
+      "cost": 2784,
+      "finish_reason": "stop",
+      "input_tokens": 594,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 428,
+      "stage": "judge"
+    },
+    "dev_r09/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1225,
+      "cost": 6839,
+      "finish_reason": "stop",
+      "input_tokens": 714,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 874,
+      "stage": "turn1"
+    },
+    "dev_r09/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 451,
+      "cost": 2861,
+      "finish_reason": "stop",
+      "input_tokens": 606,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 441,
+      "stage": "judge"
+    },
+    "dev_r09/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 385,
+      "cost": 26390,
+      "finish_reason": "stop",
+      "input_tokens": 714,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 88,
+      "stage": "turn1"
+    },
+    "dev_r09/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 439,
+      "cost": 2742,
+      "finish_reason": "stop",
+      "input_tokens": 547,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 429,
+      "stage": "judge"
+    },
+    "dev_r09/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 3515,
+      "cost": 17935,
+      "finish_reason": "stop",
+      "input_tokens": 360,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 2729,
+      "stage": "probe"
+    },
+    "dev_r10/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1715,
+      "cost": 9149,
+      "finish_reason": "stop",
+      "input_tokens": 574,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1138,
+      "stage": "turn1"
+    },
+    "dev_r10/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 275,
+      "cost": 2184,
+      "finish_reason": "stop",
+      "input_tokens": 809,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 265,
+      "stage": "judge"
+    },
+    "dev_r10/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1378,
+      "cost": 7464,
+      "finish_reason": "stop",
+      "input_tokens": 574,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 882,
+      "stage": "turn1"
+    },
+    "dev_r10/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 251,
+      "cost": 1978,
+      "finish_reason": "stop",
+      "input_tokens": 723,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 241,
+      "stage": "judge"
+    },
+    "dev_r10/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1485,
+      "cost": 7999,
+      "finish_reason": "stop",
+      "input_tokens": 574,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1024,
+      "stage": "turn1"
+    },
+    "dev_r10/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 428,
+      "cost": 2831,
+      "finish_reason": "stop",
+      "input_tokens": 691,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 418,
+      "stage": "judge"
+    },
+    "dev_r10/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 667,
+      "cost": 39090,
+      "finish_reason": "stop",
+      "input_tokens": 574,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 216,
+      "stage": "turn1"
+    },
+    "dev_r10/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 357,
+      "cost": 2459,
+      "finish_reason": "stop",
+      "input_tokens": 674,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 347,
+      "stage": "judge"
+    },
+    "dev_r10/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 2130,
+      "cost": 10951,
+      "finish_reason": "stop",
+      "input_tokens": 301,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1615,
+      "stage": "probe"
+    },
+    "dev_r11/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 996,
+      "cost": 5622,
+      "finish_reason": "stop",
+      "input_tokens": 642,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 744,
+      "stage": "turn1"
+    },
+    "dev_r11/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 388,
+      "cost": 2437,
+      "finish_reason": "stop",
+      "input_tokens": 497,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 378,
+      "stage": "judge"
+    },
+    "dev_r11/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 879,
+      "cost": 5037,
+      "finish_reason": "stop",
+      "input_tokens": 642,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 619,
+      "stage": "turn1"
+    },
+    "dev_r11/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 597,
+      "cost": 3487,
+      "finish_reason": "stop",
+      "input_tokens": 502,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 581,
+      "stage": "judge"
+    },
+    "dev_r11/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1025,
+      "cost": 5767,
+      "finish_reason": "stop",
+      "input_tokens": 642,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 766,
+      "stage": "turn1"
+    },
+    "dev_r11/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 482,
+      "cost": 2911,
+      "finish_reason": "stop",
+      "input_tokens": 501,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 472,
+      "stage": "judge"
+    },
+    "dev_r11/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 518,
+      "cost": 32320,
+      "finish_reason": "stop",
+      "input_tokens": 642,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 271,
+      "stage": "turn1"
+    },
+    "dev_r11/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 401,
+      "cost": 2493,
+      "finish_reason": "stop",
+      "input_tokens": 488,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 391,
+      "stage": "judge"
+    },
+    "dev_r11/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 1152,
+      "cost": 6114,
+      "finish_reason": "stop",
+      "input_tokens": 354,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 700,
+      "stage": "probe"
+    },
+    "dev_r12/0/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 781,
+      "cost": 4695,
+      "finish_reason": "stop",
+      "input_tokens": 790,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 346,
+      "stage": "turn1"
+    },
+    "dev_r12/0/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 454,
+      "cost": 2982,
+      "finish_reason": "stop",
+      "input_tokens": 712,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 444,
+      "stage": "judge"
+    },
+    "dev_r12/1/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 1037,
+      "cost": 5975,
+      "finish_reason": "stop",
+      "input_tokens": 790,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 578,
+      "stage": "turn1"
+    },
+    "dev_r12/1/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 216,
+      "cost": 1812,
+      "finish_reason": "stop",
+      "input_tokens": 732,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 206,
+      "stage": "judge"
+    },
+    "dev_r12/2/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 820,
+      "cost": 4890,
+      "finish_reason": "stop",
+      "input_tokens": 790,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 396,
+      "stage": "turn1"
+    },
+    "dev_r12/2/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 179,
+      "cost": 1593,
+      "finish_reason": "stop",
+      "input_tokens": 698,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 169,
+      "stage": "judge"
+    },
+    "dev_r12/3/1": {
+      "cached_tokens": 0,
+      "completion_tokens": 473,
+      "cost": 31550,
+      "finish_reason": "stop",
+      "input_tokens": 790,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 108,
+      "stage": "turn1"
+    },
+    "dev_r12/3/J": {
+      "cached_tokens": 0,
+      "completion_tokens": 246,
+      "cost": 1862,
+      "finish_reason": "stop",
+      "input_tokens": 632,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 236,
+      "stage": "judge"
+    },
+    "dev_r12/PR": {
+      "cached_tokens": 0,
+      "completion_tokens": 2203,
+      "cost": 11400,
+      "finish_reason": "stop",
+      "input_tokens": 385,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 1349,
+      "stage": "probe"
+    }
+  },
+  "cap": 11000000,
+  "cost_unit_usd": "0.0000001",
+  "rates": {
+    "gpt-6-luna": [
+      1,
+      5
+    ],
+    "gpt-6.1-terra": [
+      10,
+      50
+    ]
+  },
+  "reserved_usd": "0.0000000",
+  "run": "dev_r",
+  "sanitized": true,
+  "spent_usd": "0.0949087"
+}

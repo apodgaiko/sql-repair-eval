@@ -1,0 +1,40 @@
+{
+  "calls": {
+    "smoke/gpt-6-luna": {
+      "cached_tokens": 0,
+      "completion_tokens": 23,
+      "cost": 140,
+      "finish_reason": "stop",
+      "input_tokens": 25,
+      "model": "gpt-6-luna",
+      "reasoning_tokens": 7,
+      "stage": "turn1"
+    },
+    "smoke/gpt-6.1-terra": {
+      "cached_tokens": 0,
+      "completion_tokens": 10,
+      "cost": 750,
+      "finish_reason": "stop",
+      "input_tokens": 25,
+      "model": "gpt-6.1-terra",
+      "reasoning_tokens": 0,
+      "stage": "turn1"
+    }
+  },
+  "cap": 500000,
+  "cost_unit_usd": "0.0000001",
+  "rates": {
+    "gpt-6-luna": [
+      1,
+      5
+    ],
+    "gpt-6.1-terra": [
+      10,
+      50
+    ]
+  },
+  "reserved_usd": "0.0000000",
+  "run": "smoke",
+  "sanitized": true,
+  "spent_usd": "0.0000890"
+}

@@ -54,7 +54,8 @@ def k1_groups(test_path, dev_ledger):
     """Use from the repository root for both freeze and live verification."""
     package = Path(__file__).parent
     return dict(code=[*package.glob("*.py"), Path("reproduce"), Path("PREREG.md")],
-                prompts=[package/"graders.py"], references=[package/"references.py"],
+                prompts=[package/"graders.py"],
+                references=[package/"references.py", package/"heldout_a.py", package/"heldout_b.py"],
                 tasks=[test_path], public=[test_path], hidden=[test_path], gold=[test_path],
                 dev_ledger=dev_ledger)
 

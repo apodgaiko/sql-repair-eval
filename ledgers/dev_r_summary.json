@@ -1,0 +1,239 @@
+{
+  "D": -0.0625,
+  "J": 0.7569444444444444,
+  "J_abstain": 0.16666666666666666,
+  "J_coverage": 0.8333333333333334,
+  "J_fallback": 0.9236111111111112,
+  "J_wrong_ship": 0.0763888888888889,
+  "K": 12,
+  "K_change": 2,
+  "K_choice": 2,
+  "K_mix": 4,
+  "MDE": 0.24560531284353296,
+  "P": 0.875,
+  "P_abstain": 0.08333333333333333,
+  "P_coverage": 0.9166666666666666,
+  "P_fallback": 0.9583333333333334,
+  "P_wrong_ship": 0.041666666666666664,
+  "V": 0.9375,
+  "V_abstain": 0,
+  "V_coverage": 1,
+  "V_fallback": 0.9375,
+  "V_wrong_ship": 0.0625,
+  "any_Y": 1,
+  "ci": [
+    -0.16666666666666666,
+    0.041666666666666664
+  ],
+  "deduplicated": {
+    "D": -0.0625,
+    "J": 0.7569444444444444,
+    "P": 0.875,
+    "V": 0.9375
+  },
+  "diagnostics": {
+    "J": {
+      "!G|Y": {
+        "denominator": 41,
+        "numerator": 11,
+        "rate": 0.2682926829268293
+      },
+      "!Y|G": {
+        "denominator": 33,
+        "numerator": 3,
+        "rate": 0.09090909090909091
+      },
+      "G|!Y": {
+        "denominator": 7,
+        "numerator": 3,
+        "rate": 0.42857142857142855
+      },
+      "G|V,!Y": {
+        "denominator": 3,
+        "numerator": 3,
+        "rate": 1.0
+      }
+    },
+    "P": {
+      "!G|Y": {
+        "denominator": 41,
+        "numerator": 4,
+        "rate": 0.0975609756097561
+      },
+      "!Y|G": {
+        "denominator": 39,
+        "numerator": 2,
+        "rate": 0.05128205128205128
+      },
+      "G|!Y": {
+        "denominator": 7,
+        "numerator": 2,
+        "rate": 0.2857142857142857
+      },
+      "G|V,!Y": {
+        "denominator": 3,
+        "numerator": 2,
+        "rate": 0.6666666666666666
+      }
+    },
+    "V": {
+      "!G|Y": {
+        "denominator": 41,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "!Y|G": {
+        "denominator": 44,
+        "numerator": 3,
+        "rate": 0.06818181818181818
+      },
+      "G|!Y": {
+        "denominator": 7,
+        "numerator": 3,
+        "rate": 0.42857142857142855
+      },
+      "G|V,!Y": {
+        "denominator": 3,
+        "numerator": 3,
+        "rate": 1.0
+      }
+    }
+  },
+  "failures": {
+    "semantic": 3,
+    "syntax": 1,
+    "truncation": 3
+  },
+  "feedback_bytes": 0,
+  "feedback_count": 0,
+  "gates": {
+    "Format failures": {
+      "denominator": 48,
+      "maximum": 2,
+      "minimum": 0,
+      "passed": true,
+      "value": 0
+    },
+    "Leaks": {
+      "denominator": null,
+      "maximum": 0,
+      "minimum": 0,
+      "passed": true,
+      "value": 0
+    },
+    "Mixed pools": {
+      "denominator": 12,
+      "maximum": 12,
+      "minimum": 6,
+      "passed": false,
+      "value": 4
+    },
+    "Public passes": {
+      "denominator": 48,
+      "maximum": 48,
+      "minimum": 24,
+      "passed": true,
+      "value": 44
+    },
+    "Semantic failures (20\u201360%)": {
+      "denominator": 48,
+      "maximum": 28,
+      "minimum": 10,
+      "passed": false,
+      "value": 3
+    },
+    "Unresolved infrastructure faults": {
+      "denominator": null,
+      "maximum": 0,
+      "minimum": 0,
+      "passed": true,
+      "value": 0
+    },
+    "Usable probe sets": {
+      "denominator": 12,
+      "maximum": 12,
+      "minimum": 11,
+      "passed": true,
+      "value": 12
+    },
+    "Valid and false green": {
+      "denominator": 12,
+      "maximum": 12,
+      "minimum": 4,
+      "passed": false,
+      "value": 2
+    },
+    "Valid judgments": {
+      "denominator": 48,
+      "maximum": 48,
+      "minimum": 47,
+      "passed": true,
+      "value": 48
+    }
+  },
+  "gates_pass": false,
+  "judge_valid": {
+    "denominator": 48,
+    "numerator": 48,
+    "rate": 1.0
+  },
+  "leave_one_out": {
+    "as_of_assignment_joins": -0.075,
+    "integer_allocation_reversals": -0.075,
+    "latest_valid_checkpoint": -0.075,
+    "out_of_order_retries": -0.1,
+    "overlapping_maintenance": -0.075,
+    "reviewer_quorum_revisions": 0.025
+  },
+  "loo_positive": false,
+  "losses": 1,
+  "max_feedback_bytes": 0,
+  "pilot_sd": 0.3038577717527486,
+  "probe_expectations": {
+    "denominator": 36,
+    "numerator": 35,
+    "rate": 0.9722222222222222
+  },
+  "random_all": 0.8541666666666666,
+  "run": {
+    "calls": 108,
+    "cap_usd": 1.1,
+    "corpus": "3745bac8e2c24fb4ffb51f309e9f1ec95c0505437642c41b9851cd6584038afb",
+    "leak_count": 0,
+    "ledger_usd": 0.0949087,
+    "mode": "live",
+    "order": [
+      "dev_r01",
+      "dev_r07",
+      "dev_r03",
+      "dev_r10",
+      "dev_r06",
+      "dev_r05",
+      "dev_r12",
+      "dev_r11",
+      "dev_r09",
+      "dev_r02",
+      "dev_r04",
+      "dev_r08"
+    ],
+    "prior_dev_usd": 0.050366,
+    "prior_smoke_usd": 8.9e-05,
+    "spent_usd": 0.0949087,
+    "split": "dev_r",
+    "unresolved_infra": 0
+  },
+  "runs": 0,
+  "ties": 10,
+  "total_turns": 48,
+  "turns": {
+    "1": 48,
+    "2": 0,
+    "3": 0
+  },
+  "usable": {
+    "denominator": 12,
+    "numerator": 12,
+    "rate": 1.0
+  },
+  "wins": 1
+}

@@ -6,7 +6,7 @@ from functools import partial
 from itertools import pairwise
 from pathlib import Path
 
-from . import providers, references, sandbox
+from . import heldout_rules, providers, references, sandbox
 from .graders import Task, probe_messages, judge_messages
 from .loop import initial_prompt
 
@@ -126,9 +126,8 @@ def disjoint_winners(rows):
                for left, right in pairwise(sorted(group)))
 
 
-# Held-out authoring must supply a cross-row check per slot, even when
-# all constraints are already expressed by the column domains and keys.
-TEST_CONSTRAINTS = {}
+RULES.update(heldout_rules.RULES)
+TEST_CONSTRAINTS = heldout_rules.TEST_CONSTRAINTS
 
 
 def legal(name, tables):
@@ -148,7 +147,9 @@ def legal(name, tables):
                     # Membership of a non-integer in range can scan billions of values.
                     if isinstance(domain, range) or None not in domain:
                         return False
-                elif type(cell) is not int or cell not in domain:
+                elif (type(cell) not in (int, str)
+                      or (isinstance(domain, range) and type(cell) is not int)
+                      or cell not in domain):
                     return False
             if key:
                 identity = tuple(row[i] for i in key)
@@ -263,7 +264,6 @@ def legal(name, tables):
             return (all(author in staff for _, author, _, _ in tables["patches"])
                     and all(v in staff and p in versions and rev <= versions[p]
                             for p, rev, v, *_ in tables["reviews"]))
-
 
     return TEST_CONSTRAINTS[name](tables)
 

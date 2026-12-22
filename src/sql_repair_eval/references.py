@@ -1,6 +1,9 @@
-"""Procedural references for legal dev fixtures. No database or answer inputs."""
+"""Procedural references for legal study fixtures. No database or answer inputs."""
 from collections import Counter, defaultdict
+from functools import partial
 from operator import itemgetter
+
+from . import heldout_a, heldout_b
 
 
 def _checkpoints(t):
@@ -384,6 +387,12 @@ _REFERENCES = {
     "dev_r07": readiness, "dev_r08": delivery, "dev_r09": charges,
     "dev_r10": impact, "dev_r11": settlements, "dev_r12": patches,
 }
+
+
+for _slot in range(1, 49):
+    _name = f"test_{_slot:02}"
+    _wave = heldout_a if _slot <= 24 else heldout_b
+    _REFERENCES[_name] = partial(_wave.compute, _name)
 
 
 def compute(task_id: str, tables: dict) -> list[list]:

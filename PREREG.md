@@ -233,8 +233,8 @@ Both M1 waves failed the fixed variation gates. These are separate dev results.
 | dev | $0.0503660 | 47/48 | 0/48 | 1/12 | 0/12 | 4/12 | 47/48 | FAIL |
 | dev_r | $0.0949087 | 44/48 | 3/48 | 4/12 | 2/12 | 12/12 | 48/48 | FAIL |
 
-Wave 2 reported 3/108 Luna turn slots truncated, all on turn 1 of dev_r05.
-The 108 counts the three-turn allowance. There are 36 Luna first turns.
+Wave 2 logged 108 calls in total, including 36 Luna repair calls.
+Three of those 36 first turns truncated, all on dev_r05.
 This triggers K1. No third dev wave and no $4.33 main rollout. The original
 primary claim is abandoned. K1 asks how graders distinguish constructed pairs
 and makes no live-trajectory failure-rate claims.
@@ -290,6 +290,6 @@ fallback estimates for planning. Live spend still requires approval.
 48 × $0.0075776 = $0.3637248 worst case under --cap-usd 0.40.
 Prior actuals of $0.0000890 smoke + $0.0503660 dev + $0.0949087 dev_r
 = $0.1453637. The cumulative ceiling is $0.5090885 of $5.60.
-The supplied planning figures of $0.1454537 prior and $0.5091785 cumulative
-include an unattributed $0.0000900 margin above those sums. Keep that margin
-outside the ledger and reconcile before live approval.
+The three sanitized ledgers reconcile all 218 settled calls to those
+amounts. The earlier $0.0000900 planning difference was arithmetic only.
+There is no additional charge or reservation.
