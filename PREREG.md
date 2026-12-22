@@ -24,7 +24,15 @@ Freeze task contracts, issue and broken report, legal bounds and validators,
 ordering, public cases, 24 private cases per task, gold SQL, independently
 implemented Python references, prompts, code, exact N and dev ledger by canonical
 SHA-256 manifest before any test generation. Archive the manifest digest separately.
-No candidate-dependent exclusions or replacements.
+No candidate-dependent exclusions or replacements. Run freeze and verify from
+the repository root. Verify the archived digest and every referenced file.
+
+For M1 authoring use integer epochs with explicit units for all duration,
+interval and window arithmetic. Fixed-width UTC ISO strings are permitted
+only for equality or lexical ordering. Date and time functions remain denied
+because the authorizer cannot distinguish literal times from the current clock.
+Target at most 3,000 serialized UTF-8 bytes for the first repair request and
+check the separate judge and follow-up request bounds before lock.
 
 ## Generation and grading
 
@@ -36,7 +44,8 @@ or bound failure. Reconcile offline before proceeding. Do not resample missing c
 
 Per task, first freeze one fresh Luna PR response (8,192 in, 1,536 out).
 Only contract, DDL and legal bounds are available. Require three schema-valid,
-legal miniature databases and expected rows. Reject the whole set on malformed
+legal miniature databases and expected rows. Request raw JSON and accept
+one optional outer JSON or unlabelled fence with normalization recorded. Reject the whole set on malformed
 or illegal data and retain reasons. Never consult gold during acceptance. Audit
 expectations against the independent Python reference only after scores freeze.
 Report disagreements without deleting probes or changing scores.
@@ -48,7 +57,8 @@ The neutral agent instruction is
 Supply the issue with report.sql, contract, bounds, DDL and public examples.
 Accept RUN or SUBMIT on its own first line followed by SELECT or WITH.
 Bare SQL and a single outer SQL, SQLite or unlabelled Markdown fence default
-to submission. Record normalization, preserve explicit actions. SQLite enforces
+to submission. Strip leading SQL line comments and trailing line comments
+after a terminal semicolon. Record normalization, preserve explicit actions. SQLite enforces
 one statement, allowing a terminal semicolon. RUN returns up to 1,024 ASCII
 bytes of public differences on pristine databases. The third RUN becomes the
 final snapshot. Format and truncation terminate without a passing query.
@@ -98,7 +108,11 @@ M1 requires all of the following on a complete 12-task dev wave.
 - Zero leaks or unresolved infrastructure faults.
 - At most 2/48 format failures and at least 24/48 public passes.
 - Semantic failures in 20–60% inclusive of 48 slots, counting executable
-  queries with incorrect public or private results.
+  queries with incorrect public or private results. For public passes record
+  only the coarse private failure class. A private resource error overrides
+  semantic mismatches and counts as resource, outside the semantic numerator
+  but still in the denominator of 48. Never persist private rows or case IDs
+  in candidate scores.
 - At least 6/12 mixed Y pools and at least 4/12 containing both a valid
   candidate and a false green.
 - At least 11/12 usable PR sets and 47/48 valid J verdicts.
@@ -117,7 +131,8 @@ before lock. No selection by dev effect size or interim test results.
 - M2 entry requires M1 pass, reviewed isolation, blind prompt lint and
   format parity, no unresolved fixture or reference disagreements, and
   agreement of gold and independent reference on all public/private cases.
-  In descending order 48 → 42 → 36 choose the first complete balanced
+  Repair authoring defects and rerun validation before choosing N. Keep the
+  original slot IDs and strata. In descending order 48 → 42 → 36 choose the first complete balanced
   prefix with every slot validated and affordable at worst case under
   remaining cap after dev and smoke. Below 36 stop. Freeze before first
   held-out PR. No sample-size changes after lock.

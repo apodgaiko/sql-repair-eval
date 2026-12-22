@@ -6,7 +6,7 @@ import resource
 import sqlite3 as db
 import sys
 
-functions = set("""abs avg coalesce count dense_rank first_value glob group_concat
+functions = set("""abs avg floor ceil ceiling mod string_agg concat concat_ws coalesce count dense_rank first_value glob group_concat
 ifnull iif instr lag last_value lead length like lower ltrim max min nth_value
 nullif rank replace round row_number rtrim sign substr substring sum total
 trim typeof upper""".split())

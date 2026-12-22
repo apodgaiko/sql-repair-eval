@@ -34,6 +34,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def sse(lines, model):
     parts, finish, usage = [], None, None
     total = 0
+    tier = None
     for line in lines:
         total += len(line)
         if total > 2**20:
@@ -45,10 +46,13 @@ def sse(lines, model):
             raise Stop("bad stream")
         data = line[5:].strip()
         if data == b"[DONE]":
-            return dict(text="".join(parts), finish_reason=finish, usage=usage, model=model)
+            return dict(text="".join(parts), finish_reason=finish, usage=usage, model=model,
+                        service_tier=tier)
         chunk = json.loads(data)
-        if chunk["model"] != model or chunk.get("service_tier", "default") != "default" or "error" in chunk:
+        if (chunk["model"] != model or chunk.get("service_tier") not in (None, "default")
+                or chunk.get("error")):
             raise Stop("unexpected model, error or tier")
+        tier = chunk.get("service_tier") or tier
         if chunk.get("rates", RATES[model]) != RATES[model]:
             raise Stop("unexpected rates")
         if chunk.get("usage") is not None:
@@ -73,9 +77,9 @@ def openai(key):
                 result = sse(response, json.loads(body)["model"])
             result["text"] = scrub(result["text"], key)
             return result
-        except Exception:
-            pass
-        raise Stop("stream failed, reconcile reservation")
+        except Exception as exc:
+            reason = scrub(f"{type(exc).__name__}: {exc}", key)[:200]
+        raise Stop(f"stream failed ({reason}), reconcile reservation")
     return send
 
 
@@ -97,7 +101,8 @@ def tokens(result, model, bound, limit):
     inp, out = usage["prompt_tokens"], usage["completion_tokens"]
     cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
     reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
-    if (result["model"] != model or result.get("service_tier", "default") != "default"
+    if (result["model"] != model or result.get("service_tier") not in (None, "default")
+            or result.get("error")
             or result.get("rates", RATES[model]) != RATES[model]
             or not isinstance(result["text"], str) or not result["finish_reason"]
             or any(type(n) is not int for n in (inp, out, cached, reasoning))
@@ -116,10 +121,14 @@ class BudgetGuard:
             raise ValueError("invalid cap")
         self.cap = cap
 
-    def call(self, identifier, model, stage, messages):
+    def call(self, identifier, model, stage, messages, *, max_completion_tokens=None):
         if not isinstance(identifier, str) or not identifier:
             raise ValueError("stable string call ID required")
-        bound, limit = BOUNDS[stage]
+        bound, ceiling = BOUNDS[stage]
+        # A shorter smoke request still reserves the full study-stage ceiling.
+        limit = ceiling if max_completion_tokens is None else max_completion_tokens
+        if type(limit) is not int or not 0 < limit <= ceiling:
+            raise ValueError("invalid output bound")
         if stage in ("probe", "judge") and model != LUNA:
             raise Stop("blind grades require Luna")
         a, b = RATES[model]
@@ -142,7 +151,7 @@ class BudgetGuard:
                 if calls[identifier]["hash"] != digest:
                     raise Stop("call identity conflict")
                 return calls[identifier]["result"]
-            cost = bound*a + limit*b
+            cost = bound*a + ceiling*b
             if cost + sum(c["cost"] for c in calls.values()) > self.cap:
                 raise Stop("budget exhausted")
             calls[identifier] = record = {"hash": digest, "cost": cost, "stage": stage, "model": model}
@@ -152,13 +161,15 @@ class BudgetGuard:
                 result = self.send(body)
                 result["latency_s"] = time.monotonic() - started
                 actual = tokens(result, model, bound, limit)
+            except Stop as exc:
+                reason = str(exc)
             except Exception:
-                pass
+                reason = "dispatch or accounting failed"
             else:
                 record.update(result=result, cost=actual)
                 persist(self.path, state)
                 return result
-            raise Stop("dispatch or accounting failed, reservation held")
+            raise Stop(f"{reason}, reservation held")
 
 
 def claude_cli(model, *, today=None):

@@ -1,7 +1,8 @@
 # sql-repair-eval
 
 Offline M0 harness. Requires Python 3.11+ with SQLite setlimit. The isolated
-runner targets the local macOS Homebrew framework build, tested on Python
+runner requires the local macOS Homebrew Python.app framework and
+/opt/homebrew/opt/sqlite/lib. The tested versions are Python
 3.14.8 and SQLite 3.54.0. No pip install, package download or credentials needed.
 
 From the checkout on this machine, use the local Python first. The system
@@ -57,5 +58,6 @@ an allowlist authorizer, VM and SQLite limits. Clock, random, extension,
 version and unlisted functions are rejected. Only SELECT or WITH may
 begin the query. Candidate SQL never enters a shell, profile or source
 string. Correctness requires typed values and output width. Column names
-are ignored. The oracle returns only a boolean to scoring code after all
-agent turns and blind verdicts for the task.
+are ignored. After all agent turns and blind verdicts, the oracle returns a
+boolean and a coarse failure class to scoring code. No private rows or
+case identifiers enter scores.

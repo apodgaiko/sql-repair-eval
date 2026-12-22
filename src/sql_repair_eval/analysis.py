@@ -30,6 +30,9 @@ def task_scores(task):
     rows = task["rows"]
     if not rows:
         raise ValueError("missing pool")
+    if any("usable" in r for r in rows):
+        if any("usable" not in r or r["usable"] != rows[0].get("usable") for r in rows):
+            raise ValueError("inconsistent task probe usability")
     for r in rows:
         if (any(type(r[k]) not in (bool, int) or r[k] not in (0, 1) for k in "VPJY")
                 or (not r["V"] and any(r[k] for k in "PJY"))):

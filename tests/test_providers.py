@@ -91,7 +91,7 @@ class TestGuard(unittest.TestCase):
             return b"data: "+json.dumps(dict(model=p.LUNA, choices=choices,usage=usage)).encode()
         lines = [chunk([dict(index=0, delta=dict(content="SELECT 1"), finish_reason="stop")]),
                  b"", chunk([],response()["usage"]), b"data: [DONE]"]
-        self.assertEqual(p.sse(lines,p.LUNA),response())
+        self.assertEqual(p.sse(lines,p.LUNA),response() | {"service_tier": None})
         with self.assertRaises(p.Stop):
             p.sse(lines[:-1],p.LUNA)
         with self.assertRaises(p.Stop):

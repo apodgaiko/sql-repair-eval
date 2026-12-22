@@ -122,6 +122,7 @@ class Study(unittest.TestCase):
                 rows = loop.pool(task(name),[LUNA]*3+[TERRA],BudgetGuard(self.root/"calls",send),
                                  self.root,HIDDEN)
             self.assertEqual([r["Y"] for r in rows],[True,False,False,True])
+            self.assertEqual([r["hidden_error"] for r in rows],[None,"semantic",None,None])
             self.assertEqual([r["V"] for r in rows],[True,True,False,True])
             self.assertEqual([r["P"] for r in rows],[True,False,False,True])
             if name.startswith("test"):

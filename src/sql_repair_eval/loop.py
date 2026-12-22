@@ -20,12 +20,20 @@ def parse(raw):
     fence = re.fullmatch(r"```(?:sqlite|sql)?\s*\n(.*?)\n```", sql, re.I | re.S)
     if fence:
         sql = fence[1].strip()
+    stripped = re.sub(r"^(?:--[^\n]*\n\s*)+", "", sql)
+    normalized = bool(fence or not explicit or stripped != sql)
+    sql = stripped
     if "```" in sql or not re.match(r"(?i)^(select|with)\b", sql):
         raise ValueError("format")
     for match in re.finditer(";", sql):
-        if sql[match.end():].strip() and sqlite3.complete_statement(sql[:match.end()]):
-            raise ValueError("format")
-    return action, sql, bool(fence or not explicit)
+        if sqlite3.complete_statement(sql[:match.end()]):
+            suffix = sql[match.end():]
+            if not re.fullmatch(r"(?:\s|--[^\n]*(?:\n|$))*", suffix):
+                raise ValueError("format")
+            normalized |= bool(suffix)
+            sql = sql[:match.end()]
+            break
+    return action, sql, normalized
 
 
 def repair(task, guard, identifier, model, path):
@@ -80,6 +88,6 @@ def pool(task, models, guard, directory, hidden):
         rows.append(dict(sql=sql, V=v, P=p, J=j, judge_valid=valid, usable=bool(frozen["cases"]),
                          public=public))
     for row in rows:
-        row["Y"] = oracle(task, row["sql"], row.pop("public"), hidden)
+        row["Y"], row["hidden_error"] = oracle(task, row["sql"], row.pop("public"), hidden)
     persist(root / "scores.json", rows)
     return rows
