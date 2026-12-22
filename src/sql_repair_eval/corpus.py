@@ -126,6 +126,11 @@ def disjoint_winners(rows):
                for left, right in pairwise(sorted(group)))
 
 
+# Held-out authoring must supply a cross-row check per slot, even when
+# all constraints are already expressed by the column domains and keys.
+TEST_CONSTRAINTS = {}
+
+
 def legal(name, tables):
     limit, rules = RULES[name]
     if type(tables) is not dict or tables.keys() != rules.keys():
@@ -260,6 +265,9 @@ def legal(name, tables):
                             for p, rev, v, *_ in tables["reviews"]))
 
 
+    return TEST_CONSTRAINTS[name](tables)
+
+
 def prompt_sizes(task, gold):
     initial = initial_prompt(task)
     if any(key in initial for key in ('"clause_ids"', '"case_id"')):
@@ -278,7 +286,11 @@ def prompt_sizes(task, gold):
     return sizes
 
 
-def slot_ids(split):
+def slot_ids(split, n=48):
+    if split == "test":
+        if n not in (36, 42, 48):
+            raise ValueError("test requires 36, 42 or 48 tasks")
+        return [f"test_{i:02}" for i in range(1, n+1)]
     if split not in ("dev", "dev_r"):
         raise ValueError("unknown split")
     prefix = "dev_" if split == "dev" else "dev_r"
@@ -290,26 +302,31 @@ def load(split="dev"):
 
 
 def load_with_digest(split):
-    names = slot_ids(split)
-    path = DATA if split == "dev" else DATA.with_name("dev_r.json")
+    if split not in ("dev", "dev_r", "test"):
+        raise ValueError("unknown split")
+    path = DATA.with_name(split + ".json")
     data = path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
-    if digest != (DIGEST if split == "dev" else DEV_R_DIGEST):
+    if split != "test" and digest != (DIGEST if split == "dev" else DEV_R_DIGEST):
         raise ValueError(f"{split} corpus digest mismatch")
     records = json.loads(data)
-    if len(records) != 12:
+    names = slot_ids(split, len(records))
+    if len(records) != len(names):
         raise ValueError("incomplete dev corpus")
     corpus = []
     for i, record in enumerate(records):
         name = record["task_id"]
         if name != names[i] or record["stratum"] != FAMILIES[i % 6]:
-            raise ValueError("wrong dev slot")
+            raise ValueError(f"wrong {split} slot")
         public = [{"tables": c["tables"], "expected": c["expected"]} for c in record["public_cases"]]
         task = Task(name, record["issue"], tuple(record["clauses"]), record["ddl"],
                     record["bounds"], public, partial(legal, name), record["width"],
                     record["ordered"], record["initial_sql"])
         assert all(set(c) == {"tables", "expected"} for c in task.public)
-        prompt_sizes(task, record["gold_sql"])
+        if split != "test":
+            prompt_sizes(task, record["gold_sql"])
+        elif name not in RULES or name not in TEST_CONSTRAINTS or name not in references._REFERENCES:
+            raise ValueError(f"missing held-out validator or reference for {name}")
         for group, count in (("public_cases", 3), ("hidden_cases", 24)):
             cases = record[group]
             if len(cases) != count:

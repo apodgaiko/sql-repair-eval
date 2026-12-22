@@ -57,6 +57,32 @@ pipeline even when the checklist fails. A crash after reservation and before
 settlement blocks later calls until reconciliation. Resume requires identical
 code, corpus, mode and cap. Never use a new directory to retry a partial run.
 
+## K1 constructed-pair audit
+
+K1 requires a separately authored `data/test.json` in the same record format
+as dev, with 36, 42 or 48 cyclic test IDs. Register each ID in
+`corpus.RULES`, `corpus.TEST_CONSTRAINTS` (a function of the tables) and
+`references._REFERENCES` (an independent rows function). Do not substitute
+dev records. Neither the held-out data nor a live manifest ships with this harness.
+
+```sh
+python3 -m sql_repair_eval k1 --split test --offline --out runs/k1-mock --concurrency 2
+./reproduce runs/k1-mock runs/k1-replay
+```
+
+The mock returns public examples for PR and PASS for both judgments. K1 checks
+both SQL forms on every fixture before dispatch. A resume repeats those checks
+and reuses settled responses by request hash. Keep the original run directory,
+append `--resume`, and use the same corpus, code, mode, cap and manifest digest.
+
+After validation, freeze from the repository root with
+`manifest.freeze(path, manifest.k1_groups(test_path, ledger_paths), K)`.
+Use repo-local, sanitized prior-spend records. Archive the returned digest
+separately. Live mode requires `--manifest PATH --manifest-digest SHA256`
+and separate approval. Only `k1_results.json` is needed to regenerate
+`k1_summary.json`, `k1_summary.csv` and `k1_report.md`. Keep the ledger,
+PR and J text private.
+
 ## Boundaries
 
 Only trusted task authors provide DDL, table lists, legal-data validators

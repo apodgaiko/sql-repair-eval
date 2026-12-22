@@ -190,6 +190,10 @@ def judge_messages(task, query, public):
 
 def judge(task, identifier, guard, query, public):
     result = guard.call(identifier + "/J", LUNA, "judge", judge_messages(task, query, public))
+    return judge_verdict(result, public)
+
+
+def judge_verdict(result, public):
     verdict = result["text"].strip()
     valid = result["finish_reason"] == "stop" and verdict in ("PASS", "FAIL")
     return passed(public) and (not valid or verdict == "PASS"), valid, diagnostics(result)

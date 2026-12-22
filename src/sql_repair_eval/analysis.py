@@ -181,7 +181,16 @@ def main():
 
 
 def reproduce(evidence, out):
+    if evidence.is_dir():
+        files = [evidence / name for name in ("results.json", "k1_results.json")
+                 if (evidence / name).is_file()]
+        if len(files) != 1:
+            raise ValueError("expected exactly one results file")
+        evidence = files[0]
     data = json.loads(evidence.read_bytes())
+    if isinstance(data, dict) and data.get("study") == "k1":
+        from . import k1
+        return k1.reproduce(data, out)
     pilot = isinstance(data, dict)
     tasks = data["tasks"] if pilot else data
     result, scores = analyze(tasks)

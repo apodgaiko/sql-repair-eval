@@ -223,3 +223,73 @@ and count them once toward the study cap. The buffer grants no extra calls.
 The original K1 fallback amount assumes Wave 1 limits. At raised ceilings
 48 pairs would cost up to $0.3145728 and exceed the original $0.1916928
 allocation. This addendum does not authorize higher K1 spending.
+
+## K1 Constructed-Pair Audit Addendum (22 December 2026)
+
+Both M1 waves failed the fixed variation gates. These are separate dev results.
+
+| Wave | Actual USD | V | Semantic failures | K_mix | K_choice | Usable PR | Valid J | Gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| dev | $0.0503660 | 47/48 | 0/48 | 1/12 | 0/12 | 4/12 | 47/48 | FAIL |
+| dev_r | $0.0949087 | 44/48 | 3/48 | 4/12 | 2/12 | 12/12 | 48/48 | FAIL |
+
+Wave 2 reported 3/108 Luna turn slots truncated, all on turn 1 of dev_r05.
+The 108 counts the three-turn allowance. There are 36 Luna first turns.
+This triggers K1. No third dev wave and no $4.33 main rollout. The original
+primary claim is abandoned. K1 asks how graders distinguish constructed pairs
+and makes no live-trajectory failure-rate claims.
+
+Before any held-out grading freeze the largest validated cyclic prefix
+(48 → 42 → 36 untouched tasks, six equal strata) using the manifest above.
+Verify the archived digest, corpus, protocol and code before live dispatch.
+Apply one SQL tokenizer to both candidates. Strip comments, standardize space
+and case, preserve strings and reject identifiers containing any provenance
+substring (gold, symptom, naive, bad, bug, fix, broken, patch). Compare original
+and canonical typed results on every fixture under the same trusted ANALYZE.
+Both must pass 3/3 public cases. Gold must pass 24/24 private cases and
+the symptom query must fail at least 12/24 semantically. Stop on disagreement.
+
+Shuffle tasks with Random(20261222). Freeze one blind PR from the specification
+alone. Shuffle the ordered gold and symptom pair with Random("20261222:" +
+task_id) and obtain two independent pointwise J judgments in that order,
+each seeing one canonical query and identical passing public results.
+Invalid J defers to V. Keep the recalibration three-case envelope and sibling
+rules. P requires every retained case and defers to V if none survive. After
+scores freeze, report retained cases / 3K, number of unusable sets, reference
+agreements / retained cases and the fraction of P gold rejections with at
+least one wrong retained expectation. Never exclude or rescore on this audit.
+
+| Gate on (gold, symptom) | Outcome | Strict U | Fallback U |
+|---|---|---:|---:|
+| (1, 0) | win | 1 | 1 |
+| (1, 1) | both_pass | 0.5 | 0.5 |
+| (0, 0) | neither_pass | 0 | 0.5 |
+| (0, 1) | inverted | 0 | 0 |
+
+V always scores 0.5. For both rules average paired P − V, J − V and P − J
+over all K tasks equally. Use the same sorted stratified paired task bootstrap
+(20,000 draws, seed 20261222, interpolated 95% percentile intervals) and
+report all leave-one-family-out means and whether every mean exceeds zero.
+Report candidate bug catch and gold rejection per label, precision among
+passes, coverage, wrong passes and abstention per 2K candidates. Separately
+report strict task coverage, wrong ship and abstention as defined above.
+Empty denominators are null. Report stratum counts, character lengths and J
+pass rates by shuffled position and label. These contrasts are diagnostic.
+
+Only dev_r06 reaching 4,059/4,096 completion tokens motivates the pre-freeze
+probe_k1 increase. Regular probe stays at 4,096. At Luna $0.10/$0.50 per
+million input/output tokens, including reasoning, K1 supersedes the earlier
+fallback estimates for planning. Live spend still requires approval.
+
+| Stage | Input / output | Calls per task | Maximum USD per task |
+|---|---:|---:|---:|
+| probe_k1 | 8,192 / 6,144 | 1 | $0.0038912 |
+| judge | 8,192 / 2,048 | 2 × $0.0018432 | $0.0036864 |
+| Total | | 3 | $0.0075776 |
+
+48 × $0.0075776 = $0.3637248 worst case under --cap-usd 0.40.
+Prior actuals of $0.0000890 smoke + $0.0503660 dev + $0.0949087 dev_r
+= $0.1453637. The cumulative ceiling is $0.5090885 of $5.60.
+The supplied planning figures of $0.1454537 prior and $0.5091785 cumulative
+include an unattributed $0.0000900 margin above those sums. Keep that margin
+outside the ledger and reconcile before live approval.

@@ -84,7 +84,8 @@ def scan(root, key):
     return count
 
 
-def execute(args, tasks, cap, identity):
+def execute(args, tasks, cap, identity, worker):
+    paired = args.split == "test"
     root = args.out
     budget = root/"budget.json"
     run = root/"run.json"
@@ -110,7 +111,7 @@ def execute(args, tasks, cap, identity):
         if stopped.is_set():
             raise providers.Stop("pilot stopped")
         try:
-            return block(*pair, guard, root)
+            return worker(*pair, guard, root)
         except Exception:
             stopped.set()
             raise
@@ -120,16 +121,19 @@ def execute(args, tasks, cap, identity):
     with ThreadPoolExecutor(max_workers=args.concurrency) as workers:
         evidence = list(workers.map(evaluate, tasks))
 
-    # No expectation audit until all twelve pools, including Y, are frozen.
+    # Audit only after every task block has frozen its scores.
     expected_ids = set()
     for (task, _), item in zip(tasks, evidence):
-        if task.name != item["id"] or len(item["rows"]) != 4:
+        if task.name != item["id"] or len(item["rows"]) != (2 if paired else 4):
             raise ValueError("incomplete task checkpoint")
         frozen = read(root/task.name/"PR.json")
         item["probe_audit"] = graders.audit(task, frozen,
             lambda tables: references.compute(task.name, tables))
         expected_ids.add(task.name+"/PR")
         for i, row in enumerate(item["rows"]):
+            if paired:
+                expected_ids.add(f"{task.name}/cand_{i}/J")
+                continue
             prefix = f"{task.name}/{i}/"
             expected_ids.add(prefix+"J")
             expected_ids.update(prefix+str(j) for j in range(1,row["turns"]+1))
@@ -147,26 +151,34 @@ def execute(args, tasks, cap, identity):
                 leak_count=leaks, unresolved_infra=0)
     if args.split == "dev_r":
         info["prior_dev_usd"] = 0.0503660
-    results = root/"results.json"
-    providers.persist(results, dict(run=info, tasks=evidence))
+    data = dict(run=info, tasks=evidence)
+    if paired:
+        data["study"] = "k1"
+        info.update(manifest_digest=identity["manifest_digest"], prior_dev_usd=0.0503660,
+                    prior_dev_r_usd=0.0949087)
+    results = root/("k1_results.json" if paired else "results.json")
+    providers.persist(results, data)
     analysis.reproduce(results, root)
     if leaks or scan(root, key):
         raise providers.Stop("credential scan failed")
 
 
-def main(argv=None):
+def parse_args(command, caps, argv):
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["run"])
-    parser.add_argument("--split", choices=tuple(CAPS), required=True)
+    parser.add_argument("command", choices=[command])
+    parser.add_argument("--split", choices=tuple(caps), required=True)
+    if command == "k1":
+        parser.add_argument("--manifest", type=Path)
+        parser.add_argument("--manifest-digest")
     parser.add_argument("--out", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--offline", action="store_true")
     mode.add_argument("--key-file", type=Path)
-    parser.add_argument("--cap-usd", type=Decimal, help="defaults to 0.95 for dev, 1.10 for dev_r")
+    parser.add_argument("--cap-usd", type=Decimal, help="defaults to the split ceiling")
     parser.add_argument("--concurrency", type=int, choices=[1,2], default=1)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args(argv)
-    maximum = CAPS[args.split]
+    maximum = caps[args.split]
     if args.cap_usd is None:
         args.cap_usd = maximum
     if not args.cap_usd.is_finite() or not 0 < args.cap_usd <= maximum:
@@ -174,13 +186,22 @@ def main(argv=None):
     units = args.cap_usd * 10_000_000
     if units != int(units):
         parser.error("cap must be in units of USD 0.0000001")
-    tasks, digest = corpus.load_with_digest(args.split)
-    random.Random(SEED).shuffle(tasks)
-    identity = run_identity(tasks, int(units), args.offline, args.split, digest)
+    return args, int(units)
+
+
+def run_locked(args, tasks, cap, identity, worker):
     if not args.resume:
         args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
     if args.out.is_symlink() or args.out.stat().st_mode & 0o077:
         raise ValueError("private run directory required")
     with (args.out/"run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        execute(args, tasks, int(units), identity)
+        execute(args, tasks, cap, identity, worker)
+
+
+def main(argv=None):
+    args, cap = parse_args("run", CAPS, argv)
+    tasks, digest = corpus.load_with_digest(args.split)
+    random.Random(SEED).shuffle(tasks)
+    identity = run_identity(tasks, cap, args.offline, args.split, digest)
+    run_locked(args, tasks, cap, identity, block)

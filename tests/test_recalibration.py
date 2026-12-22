@@ -18,7 +18,7 @@ class Recalibration(unittest.TestCase):
     def test_worst_case(self):
         self.assertEqual(providers.BOUNDS, {
             "turn1": (8192, 2048), "turn2": (10240, 2048), "turn3": (12288, 2048),
-            "probe": (8192, 4096), "judge": (8192, 2048)})
+            "probe": (8192, 4096), "probe_k1": (8192, 6144), "judge": (8192, 2048)})
 
         def cost(model, stage):
             a, b = providers.RATES[model]

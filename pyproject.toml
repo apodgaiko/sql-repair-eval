@@ -8,4 +8,4 @@ dependencies = []
 reproduce = "sql_repair_eval.analysis:main"
 
 [tool.setuptools.package-data]
-sql_repair_eval = ["data/dev.json", "data/dev_r.json"]
+sql_repair_eval = ["data/dev.json", "data/dev_r.json", "data/test.json"]

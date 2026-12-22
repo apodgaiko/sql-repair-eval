@@ -14,7 +14,7 @@ from .keys import scrub
 LUNA, TERRA = "gpt-6-luna", "gpt-6.1-terra"
 RATES = {LUNA: [1, 5], TERRA: [10, 50]}
 BOUNDS = {"turn1": (8192, 2048), "turn2": (10240, 2048), "turn3": (12288, 2048),
-          "probe": (8192, 4096), "judge": (8192, 2048)}
+          "probe": (8192, 4096), "probe_k1": (8192, 6144), "judge": (8192, 2048)}
 CAP = 56_000_000
 
 
@@ -135,7 +135,7 @@ class BudgetGuard:
         limit = ceiling if max_completion_tokens is None else max_completion_tokens
         if type(limit) is not int or not 0 < limit <= ceiling:
             raise ValueError("invalid output bound")
-        if stage in ("probe", "judge") and model != LUNA:
+        if stage in ("probe", "probe_k1", "judge") and model != LUNA:
             raise Stop("blind grades require Luna")
         a, b = RATES[model]
         body = request_body(model, messages, limit)
